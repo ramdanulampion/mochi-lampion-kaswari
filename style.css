@@ -103,3 +103,22 @@ details p{font-weight:500}
 }
 @media(prefers-reduced-motion:reduce){header.glass{transition:none}*{animation:none!important;transition:none!important}}
 
+
+/* Expanded flavor selector and illustrative cards */
+main.ovomaltine{--bg:#fff1df;--right:#e5b477}
+main.keju{--bg:#fff8e4;--right:#f5d989}
+main.durian{--bg:#fbf8de;--right:#d8d18d}
+main.nutella{--bg:#fceee2;--right:#ddb396}
+.flavor-illustration{display:block;width:100%;height:100%;object-fit:contain}
+.art .flavor-illustration{height:100%;width:100%;transform:translateY(var(--shift,0));transform-origin:70% 50%}
+.flavors{flex:1;flex-wrap:wrap;max-width:900px;gap:8px}
+.flavors button{white-space:nowrap;padding-right:14px;font-size:14px}
+.flavors .flavor-illustration,.item .flavor-illustration{flex:0 0 auto;width:46px;height:46px;border-radius:100%}
+.controls{flex-shrink:0}
+.product .picture{position:relative}
+.picture .flavor-illustration{width:100%;height:100%;transition:transform .85s cubic-bezier(.2,.7,.3,1)}
+.product:hover .picture .flavor-illustration{transform:scale(1.04) rotate(-2deg)}
+.illustration-note{position:absolute;bottom:12px;right:12px;border-radius:99px;padding:5px 10px;background:#fff9;color:#442c20;font-size:11px;font-weight:700;pointer-events:none}
+@media(max-width:820px),(max-aspect-ratio:1/1){.flavors{justify-content:center;gap:6px}.flavors button{font-size:12px;padding:5px 8px 5px 5px}.flavors .flavor-illustration,.flavors img{width:30px;height:30px}.art:has(.flavor-illustration){width:min(74vw,490px);height:auto;aspect-ratio:1;margin:12px auto;mask-image:radial-gradient(ellipse,#000 52%,transparent 74%)}.art .flavor-illustration{transform:none}}
+
+@media(min-width:821px) and (aspect-ratio > 1/1){.flavors{display:grid;grid-template-columns:repeat(4,max-content);justify-content:start;max-width:none}.art:has(.flavor-illustration){right:2vw;top:12%;height:76%;width:min(59vw,95vh);mask-image:radial-gradient(ellipse,#000 45%,transparent 75%)}.art .flavor-illustration{transform:none}}
