@@ -1,0 +1,9 @@
+node_modules/
+dist/
+/check*.png
+/cerita*.png
+/faq*.png
+/journey*.png
+/rasa*.png
+.env
+.env.*
