@@ -12,6 +12,8 @@ canvas{position:absolute;z-index:-1;width:60%;height:94%;right:0;top:4%;pointer-
 header,nav,footer,.controls,.flavors,.row,.brand,.eyebrow,.step{display:flex;align-items:center}
 header,footer,.row{justify-content:space-between}
 header{padding:11px 14px 11px 28px;font-size:14px}
+.home-logo{margin-block:-6px}
+.home-logo svg{width:63px;height:70px}
 .brand{font-size:21px;letter-spacing:-1px;font-weight:850;gap:10px}
 .brand svg,h1 span,.eyebrow{color:var(--red)}
 nav{gap:3vw;margin-right:3vw}
@@ -72,6 +74,8 @@ details p{font-weight:500}
  nav,.cart span{display:none}
  .cart{margin-left:auto;padding:9px 12px;gap:6px}
  .burger{display:flex}
+ .home-logo{margin-block:-3px;margin-right:auto;margin-left:6px}
+ .home-logo svg{width:50px;height:56px}
  .intro{text-align:center;margin:28px 0 0;padding:0}
  .eyebrow{justify-content:center;font-size:10px;gap:9px}
  .eyebrow:before,.eyebrow:after{content:'';height:1px;width:24px;background:currentColor}

@@ -1,10 +1,11 @@
-﻿import React,{useState,useEffect,useRef} from 'react'
+import React,{useState,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import '@fontsource-variable/manrope'
 import Scene from './Scene'
 import './journey.css'
 import Dust from './Dust'
 import './style.css'
+import navbarLogo from './branding/navbar-logo.png'
 
 const photo=(key,small=false)=>'./'+key+(small?'-small':'')+'.webp'
 const products=[
@@ -61,7 +62,18 @@ function App(){
  <div className="art" key={key}><img src={photo(key)} alt={'Mochi dengan isian '+name}/></div>
  <Dust/>
  <header className="glass">
- <button onClick={()=>nav(menu[0])}><Brand/></button>
+ <button className="home-logo" aria-label="Mochi Lampion Asli — Beranda" onClick={()=>nav(menu[0])}>
+  <svg viewBox="150 100 954 1060" aria-hidden="true">
+   <filter id="red-ink" colorInterpolationFilters="sRGB">
+    {/* Use the difference between red and green as opacity so white becomes transparent. */}
+    <feColorMatrix values="0 0 0 0 .92
+                           0 0 0 0 0
+                           0 0 0 0 0
+                           1.12 -1.12 0 0 -.02"/>
+   </filter>
+   <image href={navbarLogo} width="1254" height="1254" filter="url(#red-ink)"/>
+  </svg>
+ </button>
  <nav>{links}</nav>
  <button className="cart" aria-label={'Keranjang, '+count+' kotak'} onClick={()=>open('Keranjang')}><Icon name="bag"/><span>Keranjang</span><b>{count}</b></button>
  <button className="burger" aria-label="Menu" onClick={()=>open('Menu')}><Icon name="menu"/></button>
