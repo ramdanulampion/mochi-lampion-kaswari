@@ -27,6 +27,7 @@ function App(){
  const [cart,setCart]=useState(()=>JSON.parse(localStorage.getItem('mochi-cart')||'[0,0,0]'))
  const [copied,copy]=useState(false)
  const dialog=useRef()
+ const [active,setActive]=useState(0)
  const [name,key,price,desc]=products[index]
  const count=cart.reduce((a,b)=>a+b,0)
  const total=cart.reduce((n,q,i)=>n+products[i][2]*q,0)
@@ -47,20 +48,22 @@ function App(){
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');observer.unobserve(e.target)}}),{threshold:.12})
   document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))
   const hero=document.querySelector('main'),story=document.querySelector('#cerita')
+  const sections=[hero,document.querySelector('#rasa'),story,document.querySelector('#faq')]
+  const header=document.querySelector('header')
   function scroll(){
    hero.style.setProperty('--shift',Math.min(scrollY,innerHeight)*.13+'px')
    story.style.setProperty('--drift',(story.getBoundingClientRect().top-innerHeight*.4)*.09+'px')
-   document.querySelector('.dock').hidden=scrollY<hero.offsetHeight*.88
+   header.classList.toggle('scrolled',scrollY>24)
+   const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2
+   setActive(atEnd?3:sections.findLastIndex(el=>el.getBoundingClientRect().top<=innerHeight*.35))
   }
   scroll()
   window.addEventListener('scroll',scroll,{passive:true})
   return ()=>{observer.disconnect();window.removeEventListener('scroll',scroll)}
  },[])
- const links=menu.map(label=><button key={label} onClick={()=>nav(label)}>{label}</button>)
+ const links=menu.map((label,i)=><button key={label} aria-current={active===i?'location':undefined} onClick={()=>nav(label)}>{label}</button>)
  function stepper(q,fn,min=0){return <span className="step"><button aria-label="Kurangi" disabled={q<=min} onClick={()=>fn(-1)}>−</button>{q}<button aria-label="Tambah" onClick={()=>fn(1)}>+</button></span>}
- return <><main id="home" className={key}>
- <div className="art" key={key}><img src={photo(key)} alt={'Mochi dengan isian '+name}/></div>
- <Dust/>
+ return <>
  <header className="glass">
  <button className="home-logo" aria-label="Mochi Lampion Asli — Beranda" onClick={()=>nav(menu[0])}>
   <svg viewBox="150 100 954 1060" aria-hidden="true">
@@ -78,6 +81,9 @@ function App(){
  <button className="cart" aria-label={'Keranjang, '+count+' kotak'} onClick={()=>open('Keranjang')}><Icon name="bag"/><span>Keranjang</span><b>{count}</b></button>
  <button className="burger" aria-label="Menu" onClick={()=>open('Menu')}><Icon name="menu"/></button>
  </header>
+ <main id="home" className={key}>
+ <div className="art" key={key}><img src={photo(key)} alt={'Mochi dengan isian '+name}/></div>
+ <Dust/>
  <section className="intro">
  <div className="eyebrow">Khas Sukabumi</div>
  <h1>Mochi <br/>Lampion<span>.</span></h1>
@@ -116,7 +122,6 @@ function App(){
  <section id="faq" className="block reveal"><div><div className="eyebrow">FAQ</div><h2>Sering ditanya<span>.</span></h2></div>
  <div>{[['Apa saja pilihan rasanya?','Ada tiga rasa, yaitu kacang, cokelat, dan matcha.'],['Bisa pesan beberapa rasa?','Bisa. Tambahkan tiap rasa ke keranjang sesuai jumlah kotak yang kamu inginkan.'],['Bagaimana cara memesan?','Pilih rasa dan jumlah kotak, lalu buka keranjang. Salin ringkasan dan kirim sendiri ke penjual untuk konfirmasi harga dan pengiriman.']].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
  <div className="end row"><Brand/><button onClick={()=>nav(menu[0])}>Kembali ke atas <Icon name="arrow"/></button></div>
- <div className="dock" data-empty={!count} hidden><button className="cart" aria-label="Buka keranjang" onClick={()=>open('Keranjang')}><Icon name="bag"/><b>{count}</b></button></div>
  <dialog ref={dialog} onCancel={()=>open('')} onClick={e=>{if(e.target===dialog.current)open('')}} aria-label={panel}>
  <article><div className="row"><h2>{panel}</h2><button aria-label="Tutup" onClick={()=>open('')}><Icon name="close"/></button></div>
  {panel==='Menu'&&<div className="list">{links}</div>}

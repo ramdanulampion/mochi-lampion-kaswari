@@ -11,14 +11,19 @@ canvas{position:absolute;z-index:-1;width:60%;height:94%;right:0;top:4%;pointer-
 .glass,dialog{background:#ffffff65;border:1px solid #ffffffd9;box-shadow:0 8px 32px #81420f0e,inset 0 1px 3px #fffa;backdrop-filter:blur(22px) saturate(125%);border-radius:80px}
 header,nav,footer,.controls,.flavors,.row,.brand,.eyebrow,.step{display:flex;align-items:center}
 header,footer,.row{justify-content:space-between}
+:root{--nav-height:82px;--nav-inset:5.5vw;--nav-top:3.6vh}
+main:before{content:'';flex:0 0 var(--nav-height)}
+header.glass{position:fixed;z-index:10;inset:var(--nav-top) var(--nav-inset) auto;height:var(--nav-height);transition:top .2s,background-color .2s,box-shadow .2s}
+header.scrolled{top:10px;background:#fff8edeb;box-shadow:0 5px 24px #461d1126}
+:is(#rasa,#cerita,#faq){scroll-margin-top:max(0px,calc(var(--nav-height) + 26px - clamp(76px,9vw,175px)))}
 header{padding:11px 14px 11px 28px;font-size:14px}
 .home-logo{margin-block:-6px}
 .home-logo svg{width:63px;height:70px}
 .brand{font-size:21px;letter-spacing:-1px;font-weight:850;gap:10px}
 .brand svg,h1 span,.eyebrow{color:var(--red)}
 nav{gap:3vw;margin-right:3vw}
-nav button:first-child{color:var(--red);position:relative}
-nav button:first-child:after{content:'';position:absolute;width:5px;height:5px;background:currentColor;border-radius:100%;bottom:-10px}
+nav button[aria-current]{color:var(--red);position:relative}
+nav button[aria-current]:after{content:'';position:absolute;width:5px;height:5px;background:currentColor;border-radius:100%;bottom:-10px}
 .cart,.primary{border-radius:60px;color:white;background:#301d16;padding:14px 22px}
 .cart b{border-radius:50%;background:#fff;color:#321e17;font-size:12px;min-width:20px;line-height:20px}
 .cart:hover,.primary:hover{background:#962518;color:white}
@@ -68,6 +73,8 @@ details p{font-weight:500}
 }
 @media(max-width:820px),(max-aspect-ratio:1/1){
  main{min-height:100svh;padding:16px 5vw 26px;background:linear-gradient(165deg,var(--bg) 30%,var(--right))}
+ :root{--nav-height:68px;--nav-inset:5vw;--nav-top:16px}
+ .stage{padding-top:max(7svh,94px)}
  header{padding:8px 15px;gap:12px}
  .brand{font-size:17px;gap:7px}
  .brand svg{width:29px}
@@ -94,5 +101,5 @@ details p{font-weight:500}
  .controls i{width:60px}
  .controls button{height:36px;width:36px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){header.glass{transition:none}*{animation:none!important;transition:none!important}}
 
