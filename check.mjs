@@ -18,7 +18,7 @@ async function navigate(name,selector){
 for(const [width,height] of [[1440,900],[390,844]]){
  await page.setViewportSize({width,height})
  await page.locator('.journey').scrollIntoViewIfNeeded()
- for(const [name,id] of [['Varian Rasa','rasa'],['Tentang Kami','cerita'],['FAQ','faq']]){
+ for(const [name,id] of [['Produk','rasa'],['Tentang Kami','cerita'],['FAQ','faq']]){
   await navigate(name,'#'+id)
   await page.waitForTimeout(950)
   const ok=await page.evaluate(id=>document.documentElement.scrollWidth<=innerWidth &&
@@ -38,7 +38,7 @@ for(const [width,height] of [[1440,900],[390,844]]){
  await navigate('Beranda','#home')
  console.log(width,'Navigation OK')
 }
-await navigate('Varian Rasa','#rasa')
+await navigate('Produk','#rasa')
 await page.getByLabel('Pilih Matcha',{exact:true}).click()
 await page.getByText('Masukkan Keranjang',{exact:false}).click()
 await page.keyboard.press('Escape')
