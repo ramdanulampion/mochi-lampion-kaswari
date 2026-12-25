@@ -67,8 +67,20 @@ function Icon({name}){
 const brandTop = 'Mochi Kaswari'
 const brandBottom = 'Lampion'
 const brandName = brandTop+' '+brandBottom
-function Brand(){return <span className="brand"><svg viewBox="0 0 44 50" width="39" fill="currentColor" aria-hidden="true">
-<rect x="14" y="2" width="16" height="4" rx="2"/><ellipse cx="22" cy="21" rx="21" ry="14.5"/><g stroke="#fff1de" fill="none" strokeWidth="1.4"><ellipse cx="22" cy="21" rx="13" ry="15"/><ellipse cx="22" cy="21" rx="5" ry="15"/></g><rect x="14" y="36" width="16" height="4" rx="2"/><path d="M19 41h6v7h-6z"/></svg>{brandName}</span>}
+function Logo({light=false}){
+ const ink=light?'cream-ink':'red-ink'
+ return <svg viewBox="150 100 954 1060" aria-hidden="true">
+  <filter id={ink} colorInterpolationFilters="sRGB">
+   {/* Use the difference between red and green as opacity so white becomes transparent. */}
+   <feColorMatrix values={`0 0 0 0 ${light?1:.92}
+                          0 0 0 0 ${light ? 0.94:0}
+                          0 0 0 0 ${light ? 0.86:0}
+                          1.12 -1.12 0 0 -.02`}/>
+  </filter>
+  <image href={navbarLogo} width="1254" height="1254" filter={`url(#${ink})`}/>
+ </svg>
+}
+function Brand(){return <span className="brand"><Logo light/>{brandName}</span>}
 import Landscape from './Landscape'
 function App(){
  const [index,select]=useState(0),[panel,open]=useState(''),[qty,setQty]=useState(1)
@@ -116,16 +128,7 @@ function App(){
  return <>
  <header className="glass">
  <button className="home-logo" aria-label={brandName+' — Beranda'} onClick={()=>nav(menu[0])}>
-  <svg viewBox="150 100 954 1060" aria-hidden="true">
-   <filter id="red-ink" colorInterpolationFilters="sRGB">
-    {/* Use the difference between red and green as opacity so white becomes transparent. */}
-    <feColorMatrix values="0 0 0 0 .92
-                           0 0 0 0 0
-                           0 0 0 0 0
-                           1.12 -1.12 0 0 -.02"/>
-   </filter>
-   <image href={navbarLogo} width="1254" height="1254" filter="url(#red-ink)"/>
-  </svg>
+  <Logo/>
   <span>{brandTop} <small>{brandBottom}</small></span>
  </button>
  <nav>{links}</nav>
