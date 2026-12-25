@@ -15,7 +15,10 @@ header,footer,.row{justify-content:space-between}
 main:before{content:'';flex:0 0 var(--nav-height)}
 header.glass{position:fixed;z-index:10;inset:var(--nav-top) var(--nav-inset) auto;height:var(--nav-height);transition:top .2s,background-color .2s,box-shadow .2s}
 header.scrolled{top:10px;background:#fff8edeb;box-shadow:0 5px 24px #461d1126}
-:is(#rasa,#cerita,#faq){scroll-margin-top:max(0px,calc(var(--nav-height) + 26px - clamp(76px,9vw,175px)))}
+:is(#rasa,#cerita,#faq){padding-top:calc(var(--nav-top) + var(--nav-height) + clamp(40px,5vw,90px));min-height:75svh}
+#faq{align-content:start}
+nav a,.list a{display:flex;align-items:center;color:inherit;text-decoration:none;font-weight:700}
+nav a:hover,.list a:hover,.list a[aria-current]{color:var(--red)}
 header{padding:11px 14px 11px 28px;font-size:14px}
 .home-logo{margin-block:-6px;text-align:left;white-space:nowrap;font-size:18px;font-weight:800;letter-spacing:-.6px;line-height:1.2}
 .home-logo small{display:block;color:var(--red);font-size:.75em;letter-spacing:.08em}
@@ -23,8 +26,8 @@ header{padding:11px 14px 11px 28px;font-size:14px}
 .brand{font-size:21px;letter-spacing:-1px;font-weight:850;gap:10px}
 h1 span,.eyebrow{color:var(--red)}
 nav{gap:3vw;margin-right:3vw}
-nav button[aria-current]{color:var(--red);position:relative}
-nav button[aria-current]:after{content:'';position:absolute;width:5px;height:5px;background:currentColor;border-radius:100%;bottom:-10px}
+nav a[aria-current]{color:var(--red);position:relative}
+nav a[aria-current]:after{content:'';position:absolute;width:5px;height:5px;background:currentColor;border-radius:100%;bottom:-10px}
 .cart,.primary{border-radius:60px;color:white;background:#301d16;padding:14px 22px}
 .cart b{border-radius:50%;background:#fff;color:#321e17;font-size:12px;min-width:20px;line-height:20px}
 .cart:hover,.primary:hover{background:#962518;color:white}
@@ -58,7 +61,7 @@ article{padding:clamp(14px,5vw,28px)}
 @media(max-width:390px){.item{gap:6px;font-size:14px}.item img{width:34px;height:34px}.step{gap:5px}}
 h2{margin:0 0 22px;letter-spacing:-1px}
 h2+button{margin-bottom:22px}
-.item,details,.list button{width:100%;padding:16px 0;border-top:1px solid #49231122;text-align:left;gap:12px;font-weight:750}
+.item,details,.list a{width:100%;padding:16px 0;border-top:1px solid #49231122;text-align:left;gap:12px;font-weight:750}
 .item span:first-of-type{margin-right:auto}
 small{font-size:13px;display:block;font-weight:500;color:#6d5546;line-height:1.5}
 .step{gap:10px}

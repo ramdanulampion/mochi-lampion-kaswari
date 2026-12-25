@@ -8,35 +8,42 @@ const page=await browser.newPage()
 page.on('pageerror',e=>console.log(e))
 page.setDefaultTimeout(4000)
 await page.goto(process.argv.includes('--offline')?new URL('./Mochi Lampion.html',import.meta.url).href:server.resolvedUrls.local[0],{waitUntil:'networkidle'})
+async function navigate(name,selector){
+ if(await page.locator('.burger').isVisible())await page.click('.burger')
+ await page.getByRole('link',{name,exact:true}).click()
+ await page.waitForSelector(selector)
+ await page.waitForSelector('dialog',{state:'hidden'})
+ if(await page.locator('nav [aria-current="page"]').textContent()!==name)throw Error('Wrong active page')
+}
 for(const [width,height] of [[1440,900],[390,844]]){
  await page.setViewportSize({width,height})
- await page.evaluate(()=>scrollTo(0,0))
- await page.waitForTimeout(650)
- await sharp(await page.screenshot({fullPage:false})).resize(width>400?960:340).png().toFile('check'+width+'.png')
- console.log(await page.evaluate(()=>[document.documentElement.scrollWidth,document.querySelector('.journey').className]))
- for(const id of ['journey','rasa','cerita','faq']){
-  await page.evaluate(id=>{const el=document.querySelector(id==='journey'?'.journey':'#'+id); scrollTo(0,el.offsetTop+(id==='journey'?.9*(el.offsetHeight-innerHeight):0))},id)
-  await page.waitForTimeout(1150)
+ await page.locator('.journey').scrollIntoViewIfNeeded()
+ for(const [name,id] of [['Varian Rasa','rasa'],['Tentang Kami','cerita'],['FAQ','faq']]){
+  await navigate(name,'#'+id)
+  await page.waitForTimeout(950)
+  const ok=await page.evaluate(id=>document.documentElement.scrollWidth<=innerWidth &&
+   document.querySelector('header').getBoundingClientRect().bottom<=document.querySelector('#'+id+' .eyebrow').getBoundingClientRect().top,id)
+  if(!ok)throw Error('Layout '+id+' '+width)
   await sharp(await page.screenshot()).resize(width>400?720:290).png().toFile(id+width+'.png')
+  await page.evaluate(()=>scrollTo(0,document.body.scrollHeight))
+  if(!await page.locator('header').evaluate(el=>el.getBoundingClientRect().top>=0))throw Error('Navbar hidden')
  }
- await page.evaluate(()=>scrollTo(0,0))
+ await page.goBack()
+ await page.waitForSelector('#cerita')
+ await page.goForward()
+ await page.waitForSelector('#faq')
+ await page.reload()
+ await page.locator('summary').last().click()
+ await page.waitForSelector('details[open]')
+ await navigate('Beranda','#home')
+ console.log(width,'Navigation OK')
 }
-for(const s of ['Cokelat','Pesan Sekarang','Tambah','Masukkan Keranjang','Lanjut Pesan']){
- await page.getByRole('button',{name:s,exact:s==='Cokelat'}).click()
-}
-console.log(await page.locator('dialog').innerText())
-await page.keyboard.press('Escape')
+await navigate('Varian Rasa','#rasa')
 await page.getByLabel('Pilih Matcha',{exact:true}).click()
 await page.getByText('Masukkan Keranjang',{exact:false}).click()
-if(!(await page.locator('dialog').innerText()).includes('90.000')) throw Error('Cart mismatch')
 await page.keyboard.press('Escape')
-await page.locator('summary').last().click()
-console.log('FAQ',await page.locator('details[open]').count())
+await navigate('FAQ','#faq')
+await page.click('.cart')
+if(!(await page.locator('dialog').innerText()).includes('Matcha'))throw Error('Cart mismatch')
+console.log('Cart OK')
 }finally{await browser.close();server.httpServer.close()}
-
-
-
-
-
-
-

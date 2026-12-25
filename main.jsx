@@ -1,4 +1,4 @@
-import React,{useState,useEffect,useRef} from 'react'
+import React,{useState,useEffect,useRef,useLayoutEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import '@fontsource-variable/manrope'
 import Scene from './Scene'
@@ -51,6 +51,9 @@ function initialCart(){
  }catch{return products.map(()=>0)}
 }
 const menu=['Beranda','Varian Rasa','Tentang Kami','FAQ']
+const routes=['#/beranda','#/varian-rasa','#/tentang-kami','#/faq']
+const currentPage=()=>Math.max(0,routes.indexOf(location.hash))
+const homeTitle=document.title
 function Icon({name}){
  const paths={bag:'M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3',arrow:'M4 12h16m-7-7 7 7-7 7',close:'M5 5l14 14M5 19 19 5',menu:'M3 8h18M3 16h18',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7'}
  return <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]}/></svg>
@@ -77,12 +80,13 @@ function App(){
  const [index,select]=useState(0),[panel,open]=useState(''),[qty,setQty]=useState(1)
  const [cart,setCart]=useState(initialCart)
  const [copied,copy]=useState(false)
+ const [active,setActive]=useState(currentPage)
  const dialog=useRef(),flavors=useRef()
  useEffect(()=>{
+  if(active!==0)return
   const list=flavors.current,button=list.children[index]
   list.scrollLeft=button.offsetLeft-(list.clientWidth-button.offsetWidth)/2
- },[index])
- const [active,setActive]=useState(0)
+ },[index,active])
  const [name,key,price,desc,pieces]=products[index]
  const count=cart.reduce((a,b)=>a+b,0)
  const total=cart.reduce((n,q,i)=>n+products[i][2]*q,0)
@@ -94,28 +98,46 @@ function App(){
   setCart(next)
  }
  function order(i){select(i);setQty(1);open('Pesan Mochi')}
- function nav(label){
-  dialog.current.close()
-  open('')
-  document.getElementById(['home','rasa','cerita','faq'][menu.indexOf(label)]).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ function top(){
+  window.scrollTo({top:0,behavior:'instant'})
  }
+ function nav(label){
+  open('')
+  const route=routes[menu.indexOf(label)]
+  if(location.hash===route)top()
+  else location.hash=route
+ }
+ useEffect(()=>{
+  function navigate(){
+   open('')
+   setActive(currentPage())
+  }
+  window.addEventListener('hashchange',navigate)
+  return ()=>window.removeEventListener('hashchange',navigate)
+ },[])
+ useLayoutEffect(()=>{
+  document.title=active?menu[active]+' — '+brandName:homeTitle
+  top()
+ },[active])
  useEffect(()=>{
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');observer.unobserve(e.target)}}),{threshold:.12})
   document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))
-  const hero=document.querySelector('main'),story=document.querySelector('#cerita')
-  const sections=[hero,document.querySelector('#rasa'),story,document.querySelector('#faq')]
+  const story=document.querySelector('#cerita')
   const header=document.querySelector('header')
   function scroll(){
-   story.style.setProperty('--drift',(story.getBoundingClientRect().top-innerHeight*.4)*.09+'px')
+   story?.style.setProperty('--drift',(story.getBoundingClientRect().top-innerHeight*.4)*.09+'px')
    header.classList.toggle('scrolled',scrollY>24)
-   const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2
-   setActive(atEnd?3:sections.findLastIndex(el=>el.getBoundingClientRect().top<=innerHeight*.35))
   }
   scroll()
   window.addEventListener('scroll',scroll,{passive:true})
   return ()=>{observer.disconnect();window.removeEventListener('scroll',scroll)}
- },[])
- const links=menu.map((label,i)=><button key={label} aria-current={active===i?'location':undefined} onClick={()=>nav(label)}>{label}</button>)
+ },[active])
+ const links=menu.map((label,i)=><a key={label} href={routes[i]} aria-current={active===i?'page':undefined}
+  onClick={e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+   open('')
+   if(active===i)top()
+  }}>{label}</a>)
  function stepper(q,fn,min=0){return <span className="step"><button aria-label="Kurangi" disabled={q<=min} onClick={()=>fn(-1)}>−</button>{q}<button aria-label="Tambah" onClick={()=>fn(1)}>+</button></span>}
  return <>
  <header className="glass">
@@ -127,6 +149,7 @@ function App(){
  <button className="cart" aria-label={'Keranjang, '+count+' paket'} onClick={()=>open('Keranjang')}><Icon name="bag"/><span>Keranjang</span><b>{count}</b></button>
  <button className="burger" aria-label="Menu" onClick={()=>open('Menu')}><Icon name="menu"/></button>
  </header>
+ {active===0&&<>
  <main id="home" className={key}>
  <div className="art" key={key}><FlavorArt flavor={key} label={'mochi rasa '+name}/></div>
  <Dust/>
@@ -147,7 +170,8 @@ function App(){
  <button className="down" aria-label="Jelajahi mochi" onClick={()=>document.querySelector('.journey').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}><Icon name="arrow"/></button>
  </main>
  <Scene products={products} photo={photo} Icon={Icon}/>
- <section id="rasa" className="block">
+ </>}
+ {active===1&&<section id="rasa" className="block">
  <div className="reveal"><div className="eyebrow">Varian rasa</div><h2>Pilih favoritmu<span>.</span></h2></div>
  <div className="grid">{products.map(([n,k,p,d,size],i)=><div key={k} className={'product reveal '+k} style={{'--delay':(i%3)*.09+'s'}}
  onPointerMove={e=>{if(e.pointerType!=='mouse')return
@@ -158,22 +182,22 @@ function App(){
  <h3>{n}</h3><p>{d}</p>
  <div className="row"><b>{money(p)} <small>/ {size} butir</small></b><button aria-label={'Pilih '+n} onClick={()=>order(i)}><Icon name="bag"/> Pesan</button></div>
  </div>)}</div>
- </section>
- <section id="cerita">
+ </section>}
+ {active===2&&<section id="cerita">
  <Landscape/>
  <div className="reveal"><div className="eyebrow">Tentang kami</div><h2>Dari Sukabumi,<br/>untuk dibagi<span>.</span></h2>
  <p>Di Sukabumi, mochi sering dibawa pulang sebagai buah tangan. Buat kami, momen paling seru itu saat kotaknya dibuka. Ada yang langsung mengambil mochi wijen, ada yang membelah cokelat jadi dua untuk dicicipi bersama.</p>
  <button className="primary" onClick={()=>nav(menu[1])}>Pilih Rasa <Icon name="arrow"/></button></div>
- </section>
- <section id="faq" className="block reveal"><div><div className="eyebrow">FAQ</div><h2>Sering ditanya<span>.</span></h2></div>
- <div>{[['Apa saja pilihan rasanya?','Ada '+products.length+' pilihan, yaitu '+choices+'.'],['Apa saja isi satu kotak Mixed Spesial Flavour?', 'Satu kotak berisi 18 butir mochi, masing-masing dengan rasa yang berbeda. Kamu bisa mencicipi hampir semua varian Mochi Kaswari Lampion dan menemukan rasa favoritmu!'],['Bisa pesan beberapa rasa?','Bisa. Tambahkan tiap rasa ke keranjang sesuai jumlah paket yang kamu inginkan.'],['Bagaimana cara memesan?','Pilih rasa dan jumlah paket, lalu buka keranjang. Salin ringkasan dan kirim sendiri ke penjual untuk konfirmasi harga dan pengiriman.']].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+ </section>}
+ {active===3&&<section id="faq" className="block reveal"><div><div className="eyebrow">FAQ</div><h2>Sering ditanya<span>.</span></h2></div>
+ <div>{[['Apa saja pilihan rasanya?','Ada '+products.length+' pilihan, yaitu '+choices+'.'],['Apa saja isi satu kotak Mixed Spesial Flavour?', 'Satu kotak berisi 18 butir mochi, masing-masing dengan rasa yang berbeda. Kamu bisa mencicipi hampir semua varian Mochi Kaswari Lampion dan menemukan rasa favoritmu!'],['Bisa pesan beberapa rasa?','Bisa. Tambahkan tiap rasa ke keranjang sesuai jumlah paket yang kamu inginkan.'],['Bagaimana cara memesan?','Pilih rasa dan jumlah paket, lalu buka keranjang. Salin ringkasan dan kirim sendiri ke penjual untuk konfirmasi harga dan pengiriman.']].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>}
  <div className="end row">
   <Brand/>
   <address>
    <strong>Toko SUKABUMI</strong>
    Gg. Kaswari No.1, Selabatu, Kec. Cikole, Kota Sukabumi, Jawa Barat 43114
   </address>
-  <button onClick={()=>nav(menu[0])}>Kembali ke atas <Icon name="arrow"/></button>
+  <button onClick={top}>Kembali ke atas <Icon name="arrow"/></button>
   <small>© 2026 PT Lampion Prima Gemilang. <span>All rights reserved.</span></small>
  </div>
  <dialog ref={dialog} onCancel={()=>open('')} onClick={e=>{if(e.target===dialog.current)open('')}} aria-label={panel}>
