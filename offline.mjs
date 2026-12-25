@@ -10,5 +10,5 @@ const {output}=await build({
 const js=output.find(x=>x.type==='chunk').code
 const css=output.find(x=>x.fileName.endsWith('.css')).source
 const icon='data:image/png;base64,'+readFileSync('public/favicon.png').toString('base64')
-const html=readFileSync('index.html','utf8').replace('./favicon.png',icon).replace(/<link rel="preload".*>/,'').replace('</head>',()=>'<style>'+css+'</style></head>').replace(/<script.*<\/script>/,()=>'<script type="module">'+js.replaceAll('</script','<\\/script')+'</script>')
+const html=readFileSync('index.html','utf8').replace(/\.\/favicon\.png(?:\?v=\d+)?/,icon).replace(/<link rel="preload".*>/,'').replace('</head>',()=>'<style>'+css+'</style></head>').replace(/<script.*<\/script>/,()=>'<script type="module">'+js.replaceAll('</script','<\\/script')+'</script>')
 writeFileSync('Mochi Lampion.html',html)
