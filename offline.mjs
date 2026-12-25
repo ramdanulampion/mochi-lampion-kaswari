@@ -1,6 +1,6 @@
 import {build} from 'vite'
 import {readFileSync,readdirSync,writeFileSync} from 'node:fs'
-const images=Object.fromEntries(readdirSync('public').filter(f=>f.endsWith('.webp')).map(f=>['./'+f,'data:image/webp;base64,'+readFileSync('public/'+f).toString('base64')]))
+const images=Object.fromEntries(readdirSync('public').filter(f=>f==='kacang.webp'||/^menu-.*\.webp$/.test(f)).map(f=>['./'+f,'data:image/webp;base64,'+readFileSync('public/'+f).toString('base64')]))
 const {output}=await build({
  plugins:[{name:'inline-photos',enforce:'pre',transform(code,id){
   if(id.endsWith('main.jsx'))return code.replace(/const photo=(.*)/,'const photos='+JSON.stringify(images)+'\nconst photo=(key,small)=>photos[($1)(key,small)]')

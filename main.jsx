@@ -9,33 +9,36 @@ import navbarLogo from './branding/navbar-logo.png'
 
 const photo=(key,small=false)=>'./'+key+(small?'-small':'')+'.webp'
 const products=[
- ['Blueberry','blueberry',null,'Rasa blueberry yang manis dan sedikit asam dalam balutan mochi lembut.'],
- ['Coklat','cokelat',30000,'Isian coklat yang pekat berpadu dengan kulit mochi yang kenyal.'],
- ['Cookies & Cream','cookies-cream',null,'Rasa biskuit coklat dan krim manis dengan lapisan remah biskuit.'],
- ['Durian','durian',null,'Aroma durian yang khas dengan rasa manis yang lembut.'],
- ['Keju','keju',null,'Rasa gurih keju mengimbangi manisnya kulit mochi.'],
- ['Keju Kacang','keju-kacang',null,'Gurihnya keju berpadu dengan rasa kacang dalam satu gigitan.'],
- ['Mixed Special Flavours','mixed',null,'Aneka rasa mochi dalam satu kotak untuk dicicipi bersama.'],
- ['Strawberry','strawberry',null,'Mochi merah muda dengan rasa manis dan asam khas stroberi.'],
- ['Nutella','nutella',null,'Rasa coklat dan hazelnut khas Nutella dalam mochi kenyal.'],
- ['Wijen Coklat Kacang','wijen-coklat-kacang',null,'Balutan wijen dengan perpaduan coklat dan kacang.'],
- ['Wijen','wijen',null,'Butiran wijen memberi tekstur renyah pada permukaan mochi.'],
- ['Kacang Hijau','kacang-hijau',null,'Rasa kacang hijau yang lembut dengan sentuhan manis.'],
- ['Ovomaltine','ovomaltine',null,'Perpaduan rasa coklat dan malt khas Ovomaltine.'],
- ['Pistachio','pistachio',null,'Rasa kacang pistachio yang gurih dalam balutan mochi lembut.'],
- ['Tiramisu','tiramisu',null,'Rasa kopi dan kakao khas tiramisu dalam setiap gigitan.'],
- ['Aroma Strawberry','besek-strawberry',null,'Mochi beraroma stroberi dalam besek berlabel jingga.'],
- ['Aroma Blueberry','besek-blueberry',null,'Mochi beraroma blueberry dalam besek berlabel merah muda.'],
- ['Aroma Pandan','besek-pandan',null,'Wangi pandan dalam kemasan besek berlabel hijau.'],
- ['Aroma Mocca','besek-mocca',null,'Mochi beraroma moka dalam besek berlabel coklat.']
+ ['Mixed Special Flavours','mixed',60000,'Aneka mochi favorit dalam satu kemasan. Kombinasi rasa dipilih secara acak.',18],
+ ['Keju','keju',60000,'Kulit mochi beraroma pandan dengan isian keju yang manis dan gurih.',15],
+ ['Nutella','nutella',60000,'Mochi beraroma moka dengan selai cokelat hazelnut Nutella.',15],
+ ['Ovomaltine','ovomaltine',60000,'Isian cokelat malt Ovomaltine dalam balutan mochi beraroma moka.',15],
+ ['Durian','durian',60000,'Isian durian Medan dengan aroma khas dan rasa manis yang lembut.',15],
+ ['Coklat Crunchy','coklat-crunchy',60000,'Mochi beraroma moka dengan isian cokelat dan potongan wafel renyah.',15],
+ ['Pistachio','pistachio',60000,'Selai pistachio yang gurih dan manis dibalut kulit mochi vanila.',15],
+ ['Original Keranjang','keranjang',50000,'Lima besek berisi masing-masing 8 mochi kacang dengan aroma acak.',40],
+ ['Kacang Original','kacang',50000,'Dua kotak mika berisi masing-masing 18 mochi kacang dengan aroma acak.',36],
+ ['Matcha','matcha',50000,'Kulit mochi beraroma pandan berpadu dengan selai matcha yang lembut.',15],
+ ['Cookies & Cream','cookies-cream',50000,'Mochi beraroma moka dengan isian dan taburan remah biskuit cokelat.',15],
+ ['Coklat','cokelat',50000,'Isian cokelat yang lumer dibalut mochi beraroma moka.',15],
+ ['Tiramisu','tiramisu',50000,'Mochi moka dengan isian tiramisu manis dan taburan bubuk kacang tanah.',15],
+ ['Blueberry','blueberry',50000,'Selai blueberry dengan rasa manis dan sedikit asam dalam balutan mochi.',15],
+ ['Strawberry','strawberry',50000,'Mochi lembut berisi selai stroberi yang manis dan segar.',15],
+ ['Keju Kacang','keju-kacang',50000,'Kulit mochi pandan dengan isian kacang tanah renyah dan keju gurih.',15],
+ ['Kacang Hijau','kacang-hijau',50000,'Mochi beraroma pandan dengan isian selai kacang hijau lembut.',15],
+ ['Wijen','wijen',50000,'Mochi isi kacang tanah renyah dengan taburan biji wijen.',15],
+ ['Wijen Coklat','wijen-coklat',50000,'Balutan wijen dengan isian kacang tanah dan cokelat.',15]
 ]
-const unit=k=>k.startsWith('besek-')?'besek':'kotak'
 const choices=new Intl.ListFormat('id').format(products.map(([name])=>name))
 const money=n=>'Rp'+n.toLocaleString('id-ID')
-const priceLabel=n=>n===null?'Konfirmasi harga':money(n)
 const pad=n=>String(n).padStart(2,'0')
 function FlavorArt({flavor,small=false,label='',loading}){
- return <img src={photo('varian-'+flavor,small)} alt={label} loading={loading}/>
+ const bowl=photo('menu-'+flavor)
+ if(small)return <img src={bowl} alt=""/>
+ return <span className={'serving '+flavor}>
+  <img className="box" src={photo('menu-'+flavor+'-box')} alt={label} loading={loading}/>
+  <img className="bowl" src={bowl} alt="" loading={loading}/>
+ </span>
 }
 function initialCart(){
  try{
@@ -80,13 +83,11 @@ function App(){
   list.scrollLeft=button.offsetLeft-(list.clientWidth-button.offsetWidth)/2
  },[index])
  const [active,setActive]=useState(0)
- const [name,key,price,desc]=products[index]
+ const [name,key,price,desc,pieces]=products[index]
  const count=cart.reduce((a,b)=>a+b,0)
- const total=cart.reduce((n,q,i)=>n+(products[i][2]??0)*q,0)
- const hasPendingPrice=products.some(([, ,p],i)=>p===null&&cart[i]>0)
- const totalLabel=hasPendingPrice?(total?'Subtotal '+money(total)+' + harga konfirmasi':'Total menunggu konfirmasi'):'Total '+money(total)
- const summary=['Pesanan '+brandName,...products.map(([n,k,p],i)=>cart[i]&&n+' × '+cart[i]+' '+unit(k)+' — '+(p===null?'harga konfirmasi':money(cart[i]*p))).filter(Boolean),totalLabel].join('\n')
- useEffect(()=>{if(panel)dialog.current.showModal();else dialog.current.close();copy(false)},[panel])
+ const total=cart.reduce((n,q,i)=>n+products[i][2]*q,0)
+ const summary=['Pesanan '+brandName,...products.map(([n,,p,,size],i)=>cart[i]&&n+' × '+cart[i]+' paket ('+size+' butir/paket) — '+money(cart[i]*p)).filter(Boolean),'Total '+money(total)].join('\n')
+ useEffect(()=>{if(panel){dialog.current.showModal();dialog.current.scrollTop=0}else dialog.current.close();copy(false)},[panel])
  function change(i,n){
   const next=cart.map((q,j)=>i===j?q+n:q)
   localStorage.setItem('mochi-cart',JSON.stringify(Object.fromEntries(products.map(([,key],i)=>[key,next[i]]))))
@@ -123,17 +124,17 @@ function App(){
   <span>{brandTop} <small>{brandBottom}</small></span>
  </button>
  <nav>{links}</nav>
- <button className="cart" aria-label={'Keranjang, '+count+' kemasan'} onClick={()=>open('Keranjang')}><Icon name="bag"/><span>Keranjang</span><b>{count}</b></button>
+ <button className="cart" aria-label={'Keranjang, '+count+' paket'} onClick={()=>open('Keranjang')}><Icon name="bag"/><span>Keranjang</span><b>{count}</b></button>
  <button className="burger" aria-label="Menu" onClick={()=>open('Menu')}><Icon name="menu"/></button>
  </header>
  <main id="home" className={key}>
  <div className="art" key={key}><FlavorArt flavor={key} label={'mochi rasa '+name}/></div>
  <Dust/>
  <section className="intro">
- <div className="eyebrow">Khas Sukabumi</div>
+ <div className="eyebrow">Sukabumi · Sejak 1983</div>
  <h1>Mochi <br/>Lampion<span>.</span></h1>
- <p aria-live="polite"><strong>{name}</strong> · {desc}</p>
- <button className="primary" onClick={()=>order(index)}>Pesan Sekarang <Icon name="arrow"/></button>
+ <p aria-live="polite"><strong>{name}</strong> · {pieces} butir<br/>{desc}</p>
+ <button className="primary" onClick={()=>order(index)}>Pesan · {money(price)} <Icon name="arrow"/></button>
  </section>
  <footer>
  <div className="flavors" ref={flavors}>{products.map(([n,k],i)=><button key={k} className="glass" aria-pressed={index===i} onClick={()=>select(i)}><FlavorArt flavor={k} small/>{n}</button>)}</div>
@@ -148,14 +149,14 @@ function App(){
  <Scene fallback={photo('kacang')}/>
  <section id="rasa" className="block">
  <div className="reveal"><div className="eyebrow">Varian rasa</div><h2>Pilih favoritmu<span>.</span></h2></div>
- <div className="grid">{products.map(([n,k,p,d],i)=><div key={k} className={'product reveal '+k} style={{'--delay':(i%3)*.09+'s'}}
+ <div className="grid">{products.map(([n,k,p,d,size],i)=><div key={k} className={'product reveal '+k} style={{'--delay':(i%3)*.09+'s'}}
  onPointerMove={e=>{if(e.pointerType!=='mouse')return
  const el=e.currentTarget,r=el.getBoundingClientRect()
  el.style.setProperty('--tilt',((e.clientX-r.left)/r.width-.5)*12+'deg')
  }}>
  <button className="picture" aria-label={'Pesan mochi '+n} onClick={()=>order(i)}><FlavorArt flavor={k} loading="lazy"/></button>
  <h3>{n}</h3><p>{d}</p>
- <div className="row"><b>{priceLabel(p)} {p!==null&&<small>/ {unit(k)}</small>}</b><button aria-label={'Pilih '+n} onClick={()=>order(i)}><Icon name="bag"/> Pesan</button></div>
+ <div className="row"><b>{money(p)} <small>/ {size} butir</small></b><button aria-label={'Pilih '+n} onClick={()=>order(i)}><Icon name="bag"/> Pesan</button></div>
  </div>)}</div>
  </section>
  <section id="cerita">
@@ -165,16 +166,16 @@ function App(){
  <button className="primary" onClick={()=>nav(menu[1])}>Pilih Rasa <Icon name="arrow"/></button></div>
  </section>
  <section id="faq" className="block reveal"><div><div className="eyebrow">FAQ</div><h2>Sering ditanya<span>.</span></h2></div>
- <div>{[['Apa saja pilihan rasanya?','Ada '+products.length+' pilihan, yaitu '+choices+'.'],['Bisa pesan beberapa rasa?','Bisa. Tambahkan tiap rasa ke keranjang sesuai jumlah kemasan yang kamu inginkan.'],['Bagaimana cara memesan?','Pilih rasa dan jumlah kemasan, lalu buka keranjang. Salin ringkasan dan kirim sendiri ke penjual untuk konfirmasi harga dan pengiriman.']].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+ <div>{[['Apa saja pilihan rasanya?','Ada '+products.length+' pilihan, yaitu '+choices+'.'],['Bagaimana isi paket campuran?', 'Mixed Special Flavours berisi 18 mochi dengan kombinasi rasa acak. Original Keranjang (5 × 8 butir) dan Kacang Original (2 × 18 butir) berisi mochi kacang dengan aroma acak dari pilihan moka, pandan, stroberi, blueberry, vanila, dan pisang ambon.'],['Bisa pesan beberapa rasa?','Bisa. Tambahkan tiap rasa ke keranjang sesuai jumlah paket yang kamu inginkan.'],['Bagaimana cara memesan?','Pilih rasa dan jumlah paket, lalu buka keranjang. Salin ringkasan dan kirim sendiri ke penjual untuk konfirmasi harga dan pengiriman.']].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
  <div className="end row"><Brand/><button onClick={()=>nav(menu[0])}>Kembali ke atas <Icon name="arrow"/></button></div>
  <dialog ref={dialog} onCancel={()=>open('')} onClick={e=>{if(e.target===dialog.current)open('')}} aria-label={panel}>
  <article><div className="row"><h2>{panel}</h2><button aria-label="Tutup" onClick={()=>open('')}><Icon name="close"/></button></div>
  {panel==='Menu'&&<div className="list">{links}</div>}
- {panel===menu[1]&&products.map(([n,k,p],i)=><button className="row item" key={k} onClick={()=>{select(i);open('')}}><FlavorArt flavor={k} small/><span>{n}<small>{priceLabel(p)}{p!==null?" / kotak":""}</small></span><Icon name="arrow"/></button>)}
- {panel==='Pesan Mochi'&&<><div className="row item"><FlavorArt flavor={key} small/><span>{name}<small>{priceLabel(price)}{price!==null?" / kotak":""}</small></span>{stepper(qty,n=>setQty(qty+n),1)}</div><button className="primary" onClick={()=>{change(index,qty);open('Keranjang')}}>Masukkan Keranjang · {priceLabel(price===null?null:qty*price)}</button></>}
+ {panel===menu[1]&&products.map(([n,k,p,,size],i)=><button className="row item" key={k} onClick={()=>order(i)}><FlavorArt flavor={k} small/><span>{n}<small>{money(p)} · {size} butir</small></span><Icon name="arrow"/></button>)}
+ {panel==='Pesan Mochi'&&<><div className="row item"><FlavorArt flavor={key} small/><span>{name}<small>{money(price)} · {pieces} butir</small></span>{stepper(qty,n=>setQty(qty+n),1)}</div><button className="primary" onClick={()=>{change(index,qty);open('Keranjang')}}>Masukkan Keranjang · {money(qty*price)}</button></>}
  {panel==='Keranjang'&&<>{count?<>
- {products.map(([n,k,p],i)=>cart[i]>0&&<div className="row item" key={k}><FlavorArt flavor={k} small/><span>{n}<small>{priceLabel(p===null?null:p*cart[i])}</small></span>{stepper(cart[i],d=>change(i,d))}</div>)}
- <h3 className="row">{hasPendingPrice?"Subtotal":"Total"} <span>{hasPendingPrice&&!total?"Konfirmasi":money(total)}</span></h3>{hasPendingPrice&&<small>Harga yang belum tertera dikonfirmasi oleh penjual dan belum termasuk subtotal.</small>}
+ {products.map(([n,k,p,,size],i)=>cart[i]>0&&<div className="row item" key={k}><FlavorArt flavor={k} small/><span>{n}<small>{money(p*cart[i])} · {size} butir/paket</small></span>{stepper(cart[i],d=>change(i,d))}</div>)}
+ <h3 className="row">Total <span>{money(total)}</span></h3>
  <button className="primary" onClick={()=>open('Ringkasan Pesanan')}>Lanjut Pesan <Icon name="arrow"/></button></>:<p>Keranjangmu masih kosong.</p>}<button className="more" onClick={()=>open(menu[1])}>Pilih Rasa</button></>}
  {panel==='Ringkasan Pesanan'&&<><p style={{whiteSpace:'pre-line'}}>{summary}</p><small>Kirim ringkasan ini ke penjual untuk konfirmasi harga dan pengiriman. Pesanan belum terkirim.</small><button className="primary" onClick={async()=>{try{await navigator.clipboard.writeText(summary);copy('Pesanan disalin')}catch{copy('Pilih dan salin teks di atas')}}}>{copied||'Salin Pesanan'}</button></>}
  </article></dialog>

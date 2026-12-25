@@ -87,9 +87,3 @@ section:not(.intro) h2{font-size:clamp(41px,5.4vw,110px);letter-spacing:-.065em;
  .stage h2{font-size:34px!important}
 }
 @media(max-width:364px){.brand{font-size:14px;gap:3px}header{gap:6px;padding-inline:10px}}
-@supports (animation-timeline:view()){
- @media(prefers-reduced-motion:no-preference){
- .product .picture img{animation:focusPhoto linear both;animation-timeline:view();animation-range:entry 0% cover 70%}
- @keyframes focusPhoto{from{scale:1.025;translate:0 0}to{scale:1;translate:0 0}}
- }
-}
