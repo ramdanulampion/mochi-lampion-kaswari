@@ -56,7 +56,8 @@ function initialCart(){
  }catch{return inventory.map(()=>0)}
 }
 const menu=['Beranda','Produk','Tentang Kami','FAQ']
-const routes=['#/beranda','#/varian-rasa','#/tentang-kami','#/faq']
+const routes=['#/beranda','#/varian-rasa','#/tentang-kami','#/faq','#/produk/koleksi']
+const collectionPage=routes.indexOf('#/produk/koleksi')
 const currentPage=()=>Math.max(0,routes.indexOf(location.hash))
 const homeTitle=document.title
 function Icon({name}){
@@ -128,7 +129,8 @@ function App(){
   return ()=>window.removeEventListener('hashchange',navigate)
  },[])
  useLayoutEffect(()=>{
-  document.title=active?menu[active]+' — '+brandName:homeTitle
+  const title=active===collectionPage?'Koleksi Produk Lampion':menu[active]
+  document.title=active?title+' — '+brandName:homeTitle
   top()
  },[active])
  useEffect(()=>{
@@ -144,7 +146,8 @@ function App(){
   window.addEventListener('scroll',scroll,{passive:true})
   return ()=>{observer.disconnect();window.removeEventListener('scroll',scroll)}
  },[active])
- const links=menu.map((label,i)=><a key={label} href={routes[i]} aria-current={active===i?'page':undefined}
+ const activeMenu=active===collectionPage?1:active
+ const links=menu.map((label,i)=><a key={label} href={routes[i]} aria-current={activeMenu===i?'page':undefined}
   onClick={e=>{
    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
    open('')
@@ -182,8 +185,12 @@ function App(){
  <button className="down" aria-label="Jelajahi mochi" onClick={()=>document.querySelector('.journey').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}><Icon name="arrow"/></button>
  </main>
  <Scene products={products} photo={photo} Icon={Icon}/>
- <ProductCollection Icon={Icon} money={money} order={item=>order(inventory.indexOf(item))}/>
  </>}
+ {activeMenu===1&&<div className="product-pages" role="navigation" aria-label="Kategori produk">
+  <a href={routes[1]} aria-current={active===1?'page':undefined}>Varian Rasa Mochi</a>
+  <a href={routes[collectionPage]} aria-current={active===collectionPage?'page':undefined}>Koleksi Produk Lampion</a>
+ </div>}
+ {(active===0||active===collectionPage)&&<ProductCollection Icon={Icon} money={money} order={item=>order(inventory.indexOf(item))}/>}
  {active===1&&<section id="rasa" className="block">
  <div className="reveal"><div className="eyebrow">Varian Rasa Mochi</div><h2>Pilih favoritmu<span>.</span></h2></div>
  <div className="grid">{products.map(([n,k,p,d,size],i)=><div key={k} className={'product reveal '+k} style={{'--delay':(i%3)*.09+'s'}}
