@@ -33,7 +33,8 @@ nav button[aria-current]:after{content:'';position:absolute;width:5px;height:5px
 .intro{margin-block:auto;padding:40px 0}
 .eyebrow{font-size:clamp(11px,.93vw,16px);font-weight:850;letter-spacing:.21em;text-transform:uppercase;gap:14px}
 .eyebrow:before{content:'';height:2px;width:38px;background:currentColor}
-h1{font-size:min(8.85vw,14.3vh);letter-spacing:-.068em;font-weight:800;line-height:.96;margin:.17em 0 .22em -.055em}
+.intro .eyebrow{font-size:min(.86vw,16px);letter-spacing:.14em;text-wrap:balance}
+h1{font-size:min(5.65vw,12vh);letter-spacing:-.068em;font-weight:800;line-height:.99;margin:.25em 0 .32em -.055em}
 p{line-height:1.65;color:#674f43}
 .intro p{width:23em;max-width:35vw;font-size:clamp(16px,1.34vw,23px);font-weight:500;margin:0 0 1.75em}
 .primary{background:var(--red);font-size:16px;gap:24px;padding:19px 28px;box-shadow:0 9px 20px #ad321526}
@@ -93,7 +94,7 @@ details p{font-weight:500}
  .eyebrow{justify-content:center;font-size:10px;gap:9px}
  .eyebrow:before,.eyebrow:after{content:'';height:1px;width:24px;background:currentColor}
  h1{font-size:10.7vw;margin:.25em 0}
- h1 br{display:none}
+ .intro .eyebrow{font-size:clamp(10px,2.6vw,13px)}
  
  .intro p{margin:0 auto 17px;max-width:100%;font-size:15px}
  .primary{font-size:14px;padding:14px 22px;gap:16px}

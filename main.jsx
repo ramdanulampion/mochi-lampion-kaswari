@@ -131,8 +131,8 @@ function App(){
  <div className="art" key={key}><FlavorArt flavor={key} label={'mochi rasa '+name}/></div>
  <Dust/>
  <section className="intro">
- <div className="eyebrow">Sukabumi · Sejak 1983</div>
- <h1>Mochi <br/>Lampion<span>.</span></h1>
+ <div className="eyebrow">Oleh-Oleh Khas Sukabumi Sejak Tahun 1983</div>
+ <h1>{brandTop} <br/>{brandBottom}</h1>
  <p aria-live="polite"><strong>{name}</strong> · {pieces} butir<br/>{desc}</p>
  <button className="primary" onClick={()=>order(index)}>Pesan · {money(price)} <Icon name="arrow"/></button>
  </section>
