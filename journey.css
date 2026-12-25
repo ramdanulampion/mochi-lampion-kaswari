@@ -9,8 +9,13 @@ section:not(.intro) h2{font-size:clamp(41px,5.4vw,110px);letter-spacing:-.065em;
 .reveal{animation:appear .85s cubic-bezier(.2,.75,.25,1) var(--delay,0s) backwards}
 .reveal:not(.shown){animation-play-state:paused}
 @keyframes appear{from{opacity:0;transform:translateY(40px)}}
-.journey{background:#860b11;color:#fff1d7;scroll-margin-top:84px}
-.stage{text-align:center;overflow:hidden;padding:clamp(48px,4vw,80px) 0}
+.journey{background:#860b11;color:#fff1d7}
+.stage,.collection{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.stage{text-align:center;overflow:hidden;padding:calc(var(--nav-height) + 40px) 0 32px}
+.stage .orbit{flex:none}
+.stage .next-collection{align-self:center;color:var(--gold);margin-top:28px;padding:10px;font-size:14px}
+.next-collection svg{transform:rotate(90deg)}
+.stage .next-collection:hover{color:var(--cream)}
 .stage .eyebrow{justify-content:center;color:var(--gold)}
 .stage .eyebrow:after{content:'';width:38px;height:2px;background:currentColor}
 .orbit{position:relative;margin:2vw auto 0;width:min(100%,1800px);aspect-ratio:4.3;perspective:min(85vw,1530px);touch-action:pan-y}

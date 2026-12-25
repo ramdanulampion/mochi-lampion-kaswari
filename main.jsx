@@ -1,6 +1,7 @@
 import React,{useState,useEffect,useRef,useLayoutEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import '@fontsource-variable/manrope'
+import ProductCollection,{extras} from './Collection'
 import Scene from './Scene'
 import './journey.css'
 import Dust from './Dust'
@@ -40,15 +41,19 @@ function FlavorArt({flavor,small=false,label='',loading}){
   <img className="bowl" src={bowl} alt="" loading={loading}/>
  </span>
 }
+const inventory=[...products,...extras]
+function OrderArt({flavor}){
+ return flavor.startsWith('koleksi-')?<Icon name="bag"/>:<FlavorArt flavor={flavor} small/>
+}
 function initialCart(){
  try{
   const saved=JSON.parse(localStorage.getItem('mochi-cart')||'{}')
   const legacyKeys=['kacang','cokelat','matcha','ovomaltine','keju','durian','nutella']
-  return products.map(([,key])=>{
+  return inventory.map(([,key])=>{
    const qty=Array.isArray(saved)?saved[legacyKeys.indexOf(key)]:saved[key]
    return Number.isSafeInteger(qty)?Math.max(0,qty):0
   })
- }catch{return products.map(()=>0)}
+ }catch{return inventory.map(()=>0)}
 }
 const menu=['Beranda','Varian Rasa','Tentang Kami','FAQ']
 const routes=['#/beranda','#/varian-rasa','#/tentang-kami','#/faq']
@@ -89,15 +94,22 @@ function App(){
  },[index,active])
  const [name,key,price,desc,pieces]=products[index]
  const count=cart.reduce((a,b)=>a+b,0)
- const total=cart.reduce((n,q,i)=>n+products[i][2]*q,0)
- const summary=['Pesanan '+brandName,...products.map(([n,,p,,size],i)=>cart[i]&&n+' × '+cart[i]+' paket ('+size+' butir/paket) — '+money(cart[i]*p)).filter(Boolean),'Total '+money(total)].join('\n')
+ const total=cart.reduce((n,q,i)=>n+inventory[i][2]*q,0)
+ const summary=['Pesanan '+brandName,...inventory.map(([n,,p,,size],i)=>cart[i]&&n+' × '+cart[i]+(size?' paket ('+size+' butir/paket)':'')+' — '+money(cart[i]*p)).filter(Boolean),'Total '+money(total)].join('\n')
  useEffect(()=>{if(panel){dialog.current.showModal();dialog.current.scrollTop=0}else dialog.current.close();copy(false)},[panel])
  function change(i,n){
   const next=cart.map((q,j)=>i===j?q+n:q)
-  localStorage.setItem('mochi-cart',JSON.stringify(Object.fromEntries(products.map(([,key],i)=>[key,next[i]]))))
+  localStorage.setItem('mochi-cart',JSON.stringify(Object.fromEntries(inventory.map(([,key],i)=>[key,next[i]]))))
   setCart(next)
  }
- function order(i){select(i);setQty(1);open('Pesan Mochi')}
+ const [orderIndex,setOrderIndex]=useState(0)
+ const [orderName,orderKey,orderPrice,,size]=inventory[orderIndex]
+ function order(i){
+  setOrderIndex(i)
+  if(i<products.length)select(i)
+  setQty(1)
+  open('Pesan Produk')
+ }
  function top(){
   window.scrollTo({top:0,behavior:'instant'})
  }
@@ -170,6 +182,7 @@ function App(){
  <button className="down" aria-label="Jelajahi mochi" onClick={()=>document.querySelector('.journey').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}><Icon name="arrow"/></button>
  </main>
  <Scene products={products} photo={photo} Icon={Icon}/>
+ <ProductCollection Icon={Icon} money={money} order={item=>order(inventory.indexOf(item))}/>
  </>}
  {active===1&&<section id="rasa" className="block">
  <div className="reveal"><div className="eyebrow">Varian rasa</div><h2>Pilih favoritmu<span>.</span></h2></div>
@@ -204,9 +217,9 @@ function App(){
  <article><div className="row"><h2>{panel}</h2><button aria-label="Tutup" onClick={()=>open('')}><Icon name="close"/></button></div>
  {panel==='Menu'&&<div className="list">{links}</div>}
  {panel===menu[1]&&products.map(([n,k,p,,size],i)=><button className="row item" key={k} onClick={()=>order(i)}><FlavorArt flavor={k} small/><span>{n}<small>{money(p)} · {size} butir</small></span><Icon name="arrow"/></button>)}
- {panel==='Pesan Mochi'&&<><div className="row item"><FlavorArt flavor={key} small/><span>{name}<small>{money(price)} · {pieces} butir</small></span>{stepper(qty,n=>setQty(qty+n),1)}</div><button className="primary" onClick={()=>{change(index,qty);open('Keranjang')}}>Masukkan Keranjang · {money(qty*price)}</button></>}
+ {panel==='Pesan Produk'&&<><div className="row item"><OrderArt flavor={orderKey}/><span>{orderName}<small>{money(orderPrice)}{size&&' · '+size+' butir'}</small></span>{stepper(qty,n=>setQty(qty+n),1)}</div><button className="primary" onClick={()=>{change(orderIndex,qty);open('Keranjang')}}>Masukkan Keranjang · {money(qty*orderPrice)}</button></>}
  {panel==='Keranjang'&&<>{count?<>
- {products.map(([n,k,p,,size],i)=>cart[i]>0&&<div className="row item" key={k}><FlavorArt flavor={k} small/><span>{n}<small>{money(p*cart[i])} · {size} butir/paket</small></span>{stepper(cart[i],d=>change(i,d))}</div>)}
+ {inventory.map(([n,k,p,,size],i)=>cart[i]>0&&<div className="row item" key={k}><OrderArt flavor={k}/><span>{n}<small>{money(p*cart[i])}{size&&" · "+size+" butir/paket"}</small></span>{stepper(cart[i],d=>change(i,d))}</div>)}
  <h3 className="row">Total <span>{money(total)}</span></h3>
  <button className="primary" onClick={()=>open('Ringkasan Pesanan')}>Lanjut Pesan <Icon name="arrow"/></button></>:<p>Keranjangmu masih kosong.</p>}<button className="more" onClick={()=>open(menu[1])}>Pilih Rasa</button></>}
  {panel==='Ringkasan Pesanan'&&<><p style={{whiteSpace:'pre-line'}}>{summary}</p><small>Kirim ringkasan ini ke penjual untuk konfirmasi harga dan pengiriman. Pesanan belum terkirim.</small><button className="primary" onClick={async()=>{try{await navigator.clipboard.writeText(summary);copy('Pesanan disalin')}catch{copy('Pilih dan salin teks di atas')}}}>{copied||'Salin Pesanan'}</button></>}

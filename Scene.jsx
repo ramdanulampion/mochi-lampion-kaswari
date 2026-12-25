@@ -60,6 +60,9 @@ export default function Scene({products,photo,Icon}){
      </svg>
     </button>
    </div>
+   <button className="next-collection" onClick={()=>document.getElementById('koleksi-produk').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>
+    Koleksi Produk Lampion <Icon name="arrow"/>
+   </button>
   </div>
  </section>
 }
