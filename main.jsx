@@ -65,7 +65,7 @@ function App(){
  function stepper(q,fn,min=0){return <span className="step"><button aria-label="Kurangi" disabled={q<=min} onClick={()=>fn(-1)}>−</button>{q}<button aria-label="Tambah" onClick={()=>fn(1)}>+</button></span>}
  return <>
  <header className="glass">
- <button className="home-logo" aria-label="Mochi Lampion Asli — Beranda" onClick={()=>nav(menu[0])}>
+ <button className="home-logo" aria-label="Mochi Lampion Kaswari — Beranda" onClick={()=>nav(menu[0])}>
   <svg viewBox="150 100 954 1060" aria-hidden="true">
    <filter id="red-ink" colorInterpolationFilters="sRGB">
     {/* Use the difference between red and green as opacity so white becomes transparent. */}
@@ -76,6 +76,7 @@ function App(){
    </filter>
    <image href={navbarLogo} width="1254" height="1254" filter="url(#red-ink)"/>
   </svg>
+  <span>Mochi Lampion <small>Kaswari</small></span>
  </button>
  <nav>{links}</nav>
  <button className="cart" aria-label={'Keranjang, '+count+' kotak'} onClick={()=>open('Keranjang')}><Icon name="bag"/><span>Keranjang</span><b>{count}</b></button>

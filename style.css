@@ -17,7 +17,8 @@ header.glass{position:fixed;z-index:10;inset:var(--nav-top) var(--nav-inset) aut
 header.scrolled{top:10px;background:#fff8edeb;box-shadow:0 5px 24px #461d1126}
 :is(#rasa,#cerita,#faq){scroll-margin-top:max(0px,calc(var(--nav-height) + 26px - clamp(76px,9vw,175px)))}
 header{padding:11px 14px 11px 28px;font-size:14px}
-.home-logo{margin-block:-6px}
+.home-logo{margin-block:-6px;text-align:left;white-space:nowrap;font-size:18px;font-weight:800;letter-spacing:-.6px;line-height:1.2}
+.home-logo small{display:block;color:var(--red);font-size:.75em;letter-spacing:.08em}
 .home-logo svg{width:63px;height:70px}
 .brand{font-size:21px;letter-spacing:-1px;font-weight:850;gap:10px}
 .brand svg,h1 span,.eyebrow{color:var(--red)}
@@ -62,6 +63,7 @@ summary{cursor:pointer}
 details p{font-weight:500}
 @media(min-aspect-ratio:19/10){.art{right:4%;mask-image:linear-gradient(90deg,transparent,#000 36%,#000 93%,transparent),linear-gradient(transparent,#000 12%,#000 95%,transparent)}}
 @media(max-width:1000px){
+ .home-logo{font-size:15px;gap:6px}
  nav{gap:2vw;margin:0}
  header{padding-left:18px;font-size:13px}
  .brand{font-size:18px}
@@ -100,6 +102,10 @@ details p{font-weight:500}
  .controls{gap:14px;font-size:12px}
  .controls i{width:60px}
  .controls button{height:36px;width:36px}
+}
+@media(max-width:364px){
+ header.glass{gap:6px;padding-inline:10px}
+ header .home-logo{margin-left:0;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){header.glass{transition:none}*{animation:none!important;transition:none!important}}
 
