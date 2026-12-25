@@ -1,6 +1,5 @@
 ﻿body{background:#fff8ed}
 body:has(dialog[open]){overflow:hidden}
-.art img{transform:translateY(var(--shift,0));transform-origin:70% 50%}
 .down{position:absolute;bottom:5vh;left:50%;border:1px solid #74341a55;border-radius:100%;width:42px;height:42px}
 .down svg{animation:bob 1.8s infinite}
 @keyframes bob{0%,100%{transform:translateY(-3px) rotate(90deg)}50%{transform:translateY(4px) rotate(90deg)}}
@@ -29,7 +28,7 @@ section:not(.intro) h2{font-size:clamp(41px,5.4vw,110px);letter-spacing:-.065em;
 .product .picture{overflow:hidden;border-radius:2.4vw;aspect-ratio:1;background:#f9dcb9;transition:transform .5s}
 .picture img{width:100%;height:100%;object-fit:cover;object-position:91%;transition:transform .85s cubic-bezier(.2,.7,.3,1)}
 .product:hover .picture{transform:rotateY(var(--tilt,0)) rotateX(3deg)}
-.product:hover img{transform:scale(1.1) rotate(-4deg)}
+.product:hover img{transform:scale(1.025)}
 .product h3{font-size:clamp(27px,2.7vw,60px);letter-spacing:-.05em;margin:.63em 0 0}
 .product p{margin:.5em 0 1.5em}
 .product .row{border-top:1px solid #542d2426;padding-top:18px;margin-top:auto;font-size:clamp(16px,1.4vw,28px)}
@@ -62,14 +61,14 @@ section:not(.intro) h2{font-size:clamp(41px,5.4vw,110px);letter-spacing:-.065em;
  #faq details{text-align:left}
  .land{max-width:420px;margin:auto}
  .end{flex-direction:column;gap:24px;padding-bottom:90px}
- .grid{gap:26px}
+ .grid{gap:26px;grid-template-columns:repeat(2,1fr)}
  #rasa h2{text-align:center}
  .product small{display:block}
  .product .row button{gap:4px}
 }
 @media(max-width:760px){
  .grid{grid-template-columns:1fr;gap:52px;max-width:440px;margin:34px auto 0}
- .product .picture{border-radius:26px;aspect-ratio:1.16}
+ .product .picture{border-radius:26px}
  .product small{display:inline}
  .product .row button{gap:9px}
  .product h3{font-size:32px}
@@ -91,6 +90,6 @@ section:not(.intro) h2{font-size:clamp(41px,5.4vw,110px);letter-spacing:-.065em;
 @supports (animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference){
  .product .picture img{animation:focusPhoto linear both;animation-timeline:view();animation-range:entry 0% cover 70%}
- @keyframes focusPhoto{from{scale:1.22;translate:0 5%}to{scale:1;translate:0 0}}
+ @keyframes focusPhoto{from{scale:1.025;translate:0 0}to{scale:1;translate:0 0}}
  }
 }

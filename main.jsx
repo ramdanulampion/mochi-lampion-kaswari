@@ -1,4 +1,4 @@
-import React,{useState,useEffect,useRef,useId} from 'react'
+import React,{useState,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import '@fontsource-variable/manrope'
 import Scene from './Scene'
@@ -9,54 +9,42 @@ import navbarLogo from './branding/navbar-logo.png'
 
 const photo=(key,small=false)=>'./'+key+(small?'-small':'')+'.webp'
 const products=[
- ['Kacang','kacang',25000,'Kulit mochi yang lembut dan kenyal berpadu dengan gurihnya kacang sangrai.'],
- ['Cokelat','cokelat',30000,'Mochi kenyal berbalut bubuk kakao dengan isian cokelat pekat yang lumer.'],
- ['Matcha','matcha',30000,'Aroma teh hijau dalam setiap gigitan, dengan isian krim matcha yang lembut.'],
- ['Ovomaltine','ovomaltine',null,'Perpaduan rasa cokelat malt dan mochi yang lembut serta kenyal.'],
- ['Keju','keju',null,'Rasa keju yang gurih berpadu dengan kelembutan mochi.'],
- ['Durian','durian',null,'Varian mochi dengan aroma dan rasa durian yang khas.'],
- ['Nutella','nutella',null,'Paduan mochi lembut dengan rasa cokelat hazelnut yang khas.']
+ ['Blueberry','blueberry',null,'Rasa blueberry yang manis dan sedikit asam dalam balutan mochi lembut.'],
+ ['Coklat','cokelat',30000,'Isian coklat yang pekat berpadu dengan kulit mochi yang kenyal.'],
+ ['Cookies & Cream','cookies-cream',null,'Rasa biskuit coklat dan krim manis dengan lapisan remah biskuit.'],
+ ['Durian','durian',null,'Aroma durian yang khas dengan rasa manis yang lembut.'],
+ ['Keju','keju',null,'Rasa gurih keju mengimbangi manisnya kulit mochi.'],
+ ['Keju Kacang','keju-kacang',null,'Gurihnya keju berpadu dengan rasa kacang dalam satu gigitan.'],
+ ['Mixed Special Flavours','mixed',null,'Aneka rasa mochi dalam satu kotak untuk dicicipi bersama.'],
+ ['Strawberry','strawberry',null,'Mochi merah muda dengan rasa manis dan asam khas stroberi.'],
+ ['Nutella','nutella',null,'Rasa coklat dan hazelnut khas Nutella dalam mochi kenyal.'],
+ ['Wijen Coklat Kacang','wijen-coklat-kacang',null,'Balutan wijen dengan perpaduan coklat dan kacang.'],
+ ['Wijen','wijen',null,'Butiran wijen memberi tekstur renyah pada permukaan mochi.'],
+ ['Kacang Hijau','kacang-hijau',null,'Rasa kacang hijau yang lembut dengan sentuhan manis.'],
+ ['Ovomaltine','ovomaltine',null,'Perpaduan rasa coklat dan malt khas Ovomaltine.'],
+ ['Pistachio','pistachio',null,'Rasa kacang pistachio yang gurih dalam balutan mochi lembut.'],
+ ['Tiramisu','tiramisu',null,'Rasa kopi dan kakao khas tiramisu dalam setiap gigitan.'],
+ ['Aroma Strawberry','besek-strawberry',null,'Mochi beraroma stroberi dalam besek berlabel jingga.'],
+ ['Aroma Blueberry','besek-blueberry',null,'Mochi beraroma blueberry dalam besek berlabel merah muda.'],
+ ['Aroma Pandan','besek-pandan',null,'Wangi pandan dalam kemasan besek berlabel hijau.'],
+ ['Aroma Mocca','besek-mocca',null,'Mochi beraroma moka dalam besek berlabel coklat.']
 ]
+const unit=k=>k.startsWith('besek-')?'besek':'kotak'
+const choices=new Intl.ListFormat('id').format(products.map(([name])=>name))
 const money=n=>'Rp'+n.toLocaleString('id-ID')
 const priceLabel=n=>n===null?'Konfirmasi harga':money(n)
 const pad=n=>String(n).padStart(2,'0')
-const flavorColors={
- ovomaltine:['#ffe6bc','#c77a36','#784021','#d8a060'],
- keju:['#fff5d6','#f0cd65','#b68a32','#fff2a8'],
- durian:['#fff5c7','#d5c468','#a89b36','#efe99c'],
- nutella:['#f9e2cf','#ad6744','#633525','#c59873']
-}
-function FlavorArt({flavor,small=false,label='' }){
- const id=useId(),palette=flavorColors[flavor]
- if(!palette)return <img src={photo(flavor,small)} alt={label}/>
- const [light,mid,dark,accent]=palette
- return <svg className="flavor-illustration" viewBox="0 0 640 640" role={label?'img':undefined} aria-label={label?'Ilustrasi '+label:undefined} aria-hidden={!label} xmlns="http://www.w3.org/2000/svg">
-  <defs>
-   <radialGradient id={id+'bg'} cx="52%" cy="42%" r="70%"><stop stopColor={light}/><stop offset="1" stopColor={mid}/></radialGradient>
-   <radialGradient id={id+'shell'} cx="32%" cy="22%" r="80%"><stop stopColor="#fffaf1"/><stop offset=".65" stopColor="#f4e2cc"/><stop offset="1" stopColor="#d4ae8c"/></radialGradient>
-   <radialGradient id={id+'core'} cx="38%" cy="28%" r="75%"><stop stopColor={accent}/><stop offset=".65" stopColor={mid}/><stop offset="1" stopColor={dark}/></radialGradient>
-  </defs>
-  <rect width="640" height="640" rx="40" fill={'url(#'+id+'bg)'}/>
-  <circle cx="320" cy="320" r="245" fill="none" stroke="#fff8" strokeWidth="2"/>
-  <circle cx="320" cy="320" r="210" fill="none" stroke="#fff5" strokeWidth="1.5"/>
-  <ellipse cx="326" cy="492" rx="206" ry="39" fill={dark} opacity=".16"/>
-  <g transform="rotate(-17 260 300)">
-   <ellipse cx="225" cy="305" rx="142" ry="129" fill={'url(#'+id+'shell)'}/>
-   <ellipse cx="194" cy="241" rx="57" ry="25" fill="white" opacity=".48"/>
-  </g>
-  <g transform="rotate(17 404 369)">
-   <ellipse cx="405" cy="384" rx="158" ry="124" fill={'url(#'+id+'shell)'}/>
-   <ellipse cx="405" cy="365" rx="124" ry="94" fill={'url(#'+id+'core)'}/>
-   <ellipse cx="372" cy="335" rx="56" ry="17" fill="#fff" opacity=".22"/>
-   {Array.from({length:14},(_,i)=><circle key={i} cx={405+Math.cos(i*2.4)*(36+(i%4)*19)} cy={365+Math.sin(i*2.4)*(18+(i%4)*15)} r={3+i%4} fill={dark} opacity=".28"/>)}
-  </g>
-  {Array.from({length:20},(_,i)=><circle key={i} cx={320+Math.cos(i*2.4)*(240+(i%3)*17)} cy={320+Math.sin(i*2.4)*(235+(i%3)*14)} r={2+i%5} fill={dark} opacity=".25"/>)}
- </svg>
+function FlavorArt({flavor,small=false,label='',loading}){
+ return <img src={photo('varian-'+flavor,small)} alt={label} loading={loading}/>
 }
 function initialCart(){
  try{
-  const saved=JSON.parse(localStorage.getItem('mochi-cart')||'[]')
-  return products.map((_,i)=>Number.isSafeInteger(saved?.[i])?Math.max(0,saved[i]):0)
+  const saved=JSON.parse(localStorage.getItem('mochi-cart')||'{}')
+  const legacyKeys=['kacang','cokelat','matcha','ovomaltine','keju','durian','nutella']
+  return products.map(([,key])=>{
+   const qty=Array.isArray(saved)?saved[legacyKeys.indexOf(key)]:saved[key]
+   return Number.isSafeInteger(qty)?Math.max(0,qty):0
+  })
  }catch{return products.map(()=>0)}
 }
 const menu=['Beranda','Varian Rasa','Tentang Kami','FAQ']
@@ -86,18 +74,22 @@ function App(){
  const [index,select]=useState(0),[panel,open]=useState(''),[qty,setQty]=useState(1)
  const [cart,setCart]=useState(initialCart)
  const [copied,copy]=useState(false)
- const dialog=useRef()
+ const dialog=useRef(),flavors=useRef()
+ useEffect(()=>{
+  const list=flavors.current,button=list.children[index]
+  list.scrollLeft=button.offsetLeft-(list.clientWidth-button.offsetWidth)/2
+ },[index])
  const [active,setActive]=useState(0)
  const [name,key,price,desc]=products[index]
  const count=cart.reduce((a,b)=>a+b,0)
  const total=cart.reduce((n,q,i)=>n+(products[i][2]??0)*q,0)
  const hasPendingPrice=products.some(([, ,p],i)=>p===null&&cart[i]>0)
  const totalLabel=hasPendingPrice?(total?'Subtotal '+money(total)+' + harga konfirmasi':'Total menunggu konfirmasi'):'Total '+money(total)
- const summary=['Pesanan Mochi Lampion',...products.map(([n,,p],i)=>cart[i]&&n+' × '+cart[i]+' kotak — '+(p===null?'harga konfirmasi':money(cart[i]*p))).filter(Boolean),totalLabel].join('\n')
+ const summary=['Pesanan '+brandName,...products.map(([n,k,p],i)=>cart[i]&&n+' × '+cart[i]+' '+unit(k)+' — '+(p===null?'harga konfirmasi':money(cart[i]*p))).filter(Boolean),totalLabel].join('\n')
  useEffect(()=>{if(panel)dialog.current.showModal();else dialog.current.close();copy(false)},[panel])
  function change(i,n){
   const next=cart.map((q,j)=>i===j?q+n:q)
-  localStorage.setItem('mochi-cart',JSON.stringify(next))
+  localStorage.setItem('mochi-cart',JSON.stringify(Object.fromEntries(products.map(([,key],i)=>[key,next[i]]))))
   setCart(next)
  }
  function order(i){select(i);setQty(1);open('Pesan Mochi')}
@@ -113,7 +105,6 @@ function App(){
   const sections=[hero,document.querySelector('#rasa'),story,document.querySelector('#faq')]
   const header=document.querySelector('header')
   function scroll(){
-   hero.style.setProperty('--shift',Math.min(scrollY,innerHeight)*.13+'px')
    story.style.setProperty('--drift',(story.getBoundingClientRect().top-innerHeight*.4)*.09+'px')
    header.classList.toggle('scrolled',scrollY>24)
    const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2
@@ -132,7 +123,7 @@ function App(){
   <span>{brandTop} <small>{brandBottom}</small></span>
  </button>
  <nav>{links}</nav>
- <button className="cart" aria-label={'Keranjang, '+count+' kotak'} onClick={()=>open('Keranjang')}><Icon name="bag"/><span>Keranjang</span><b>{count}</b></button>
+ <button className="cart" aria-label={'Keranjang, '+count+' kemasan'} onClick={()=>open('Keranjang')}><Icon name="bag"/><span>Keranjang</span><b>{count}</b></button>
  <button className="burger" aria-label="Menu" onClick={()=>open('Menu')}><Icon name="menu"/></button>
  </header>
  <main id="home" className={key}>
@@ -141,11 +132,11 @@ function App(){
  <section className="intro">
  <div className="eyebrow">Khas Sukabumi</div>
  <h1>Mochi <br/>Lampion<span>.</span></h1>
- <p aria-live="polite">{desc}</p>
+ <p aria-live="polite"><strong>{name}</strong> · {desc}</p>
  <button className="primary" onClick={()=>order(index)}>Pesan Sekarang <Icon name="arrow"/></button>
  </section>
  <footer>
- <div className="flavors">{products.map(([n,k],i)=><button key={k} className="glass" aria-pressed={index===i} onClick={()=>select(i)}><FlavorArt flavor={k} small/>{n}</button>)}</div>
+ <div className="flavors" ref={flavors}>{products.map(([n,k],i)=><button key={k} className="glass" aria-pressed={index===i} onClick={()=>select(i)}><FlavorArt flavor={k} small/>{n}</button>)}</div>
  <div className="controls">
  <button className="glass" aria-label="Rasa sebelumnya" onClick={()=>select((index+products.length-1)%products.length)}><Icon name="left"/></button>
  <strong>{pad(index+1)}</strong><i><em style={{width:(index+1)*100/products.length+'%'}}/></i>{pad(products.length)}
@@ -157,24 +148,24 @@ function App(){
  <Scene fallback={photo('kacang')}/>
  <section id="rasa" className="block">
  <div className="reveal"><div className="eyebrow">Varian rasa</div><h2>Pilih favoritmu<span>.</span></h2></div>
- <div className="grid">{products.map(([n,k,p,d],i)=><div key={k} className={'product reveal '+k} style={{'--delay':i*.11+'s'}}
+ <div className="grid">{products.map(([n,k,p,d],i)=><div key={k} className={'product reveal '+k} style={{'--delay':(i%3)*.09+'s'}}
  onPointerMove={e=>{if(e.pointerType!=='mouse')return
  const el=e.currentTarget,r=el.getBoundingClientRect()
  el.style.setProperty('--tilt',((e.clientX-r.left)/r.width-.5)*12+'deg')
  }}>
- <button className="picture" aria-label={'Pesan mochi '+n} onClick={()=>order(i)}>{flavorColors[k]?<><FlavorArt flavor={k}/><span className="illustration-note">Ilustrasi</span></>:<img loading="lazy" src={photo(k)} alt=""/>}</button>
+ <button className="picture" aria-label={'Pesan mochi '+n} onClick={()=>order(i)}><FlavorArt flavor={k} loading="lazy"/></button>
  <h3>{n}</h3><p>{d}</p>
- <div className="row"><b>{priceLabel(p)} {p!==null&&<small>/ kotak</small>}</b><button aria-label={'Pilih '+n} onClick={()=>order(i)}><Icon name="bag"/> Pesan</button></div>
+ <div className="row"><b>{priceLabel(p)} {p!==null&&<small>/ {unit(k)}</small>}</b><button aria-label={'Pilih '+n} onClick={()=>order(i)}><Icon name="bag"/> Pesan</button></div>
  </div>)}</div>
  </section>
  <section id="cerita">
  <Landscape/>
  <div className="reveal"><div className="eyebrow">Tentang kami</div><h2>Dari Sukabumi,<br/>untuk dibagi<span>.</span></h2>
- <p>Di Sukabumi, mochi sering dibawa pulang sebagai buah tangan. Buat kami, momen paling seru itu saat kotaknya dibuka. Ada yang langsung mengambil kacang, ada yang membelah cokelat jadi dua untuk dicicipi bersama.</p>
+ <p>Di Sukabumi, mochi sering dibawa pulang sebagai buah tangan. Buat kami, momen paling seru itu saat kotaknya dibuka. Ada yang langsung mengambil mochi wijen, ada yang membelah cokelat jadi dua untuk dicicipi bersama.</p>
  <button className="primary" onClick={()=>nav(menu[1])}>Pilih Rasa <Icon name="arrow"/></button></div>
  </section>
  <section id="faq" className="block reveal"><div><div className="eyebrow">FAQ</div><h2>Sering ditanya<span>.</span></h2></div>
- <div>{[['Apa saja pilihan rasanya?','Ada tujuh pilihan rasa: kacang, cokelat, matcha, Ovomaltine, keju, durian, dan Nutella.'],['Bisa pesan beberapa rasa?','Bisa. Tambahkan tiap rasa ke keranjang sesuai jumlah kotak yang kamu inginkan.'],['Bagaimana cara memesan?','Pilih rasa dan jumlah kotak, lalu buka keranjang. Salin ringkasan dan kirim sendiri ke penjual untuk konfirmasi harga dan pengiriman.']].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+ <div>{[['Apa saja pilihan rasanya?','Ada '+products.length+' pilihan, yaitu '+choices+'.'],['Bisa pesan beberapa rasa?','Bisa. Tambahkan tiap rasa ke keranjang sesuai jumlah kemasan yang kamu inginkan.'],['Bagaimana cara memesan?','Pilih rasa dan jumlah kemasan, lalu buka keranjang. Salin ringkasan dan kirim sendiri ke penjual untuk konfirmasi harga dan pengiriman.']].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
  <div className="end row"><Brand/><button onClick={()=>nav(menu[0])}>Kembali ke atas <Icon name="arrow"/></button></div>
  <dialog ref={dialog} onCancel={()=>open('')} onClick={e=>{if(e.target===dialog.current)open('')}} aria-label={panel}>
  <article><div className="row"><h2>{panel}</h2><button aria-label="Tutup" onClick={()=>open('')}><Icon name="close"/></button></div>
@@ -183,7 +174,7 @@ function App(){
  {panel==='Pesan Mochi'&&<><div className="row item"><FlavorArt flavor={key} small/><span>{name}<small>{priceLabel(price)}{price!==null?" / kotak":""}</small></span>{stepper(qty,n=>setQty(qty+n),1)}</div><button className="primary" onClick={()=>{change(index,qty);open('Keranjang')}}>Masukkan Keranjang · {priceLabel(price===null?null:qty*price)}</button></>}
  {panel==='Keranjang'&&<>{count?<>
  {products.map(([n,k,p],i)=>cart[i]>0&&<div className="row item" key={k}><FlavorArt flavor={k} small/><span>{n}<small>{priceLabel(p===null?null:p*cart[i])}</small></span>{stepper(cart[i],d=>change(i,d))}</div>)}
- <h3 className="row">{hasPendingPrice?"Subtotal":"Total"} <span>{hasPendingPrice&&!total?"Konfirmasi":money(total)}</span></h3>{hasPendingPrice&&<small>Harga varian baru dikonfirmasi oleh penjual dan belum termasuk subtotal.</small>}
+ <h3 className="row">{hasPendingPrice?"Subtotal":"Total"} <span>{hasPendingPrice&&!total?"Konfirmasi":money(total)}</span></h3>{hasPendingPrice&&<small>Harga yang belum tertera dikonfirmasi oleh penjual dan belum termasuk subtotal.</small>}
  <button className="primary" onClick={()=>open('Ringkasan Pesanan')}>Lanjut Pesan <Icon name="arrow"/></button></>:<p>Keranjangmu masih kosong.</p>}<button className="more" onClick={()=>open(menu[1])}>Pilih Rasa</button></>}
  {panel==='Ringkasan Pesanan'&&<><p style={{whiteSpace:'pre-line'}}>{summary}</p><small>Kirim ringkasan ini ke penjual untuk konfirmasi harga dan pengiriman. Pesanan belum terkirim.</small><button className="primary" onClick={async()=>{try{await navigator.clipboard.writeText(summary);copy('Pesanan disalin')}catch{copy('Pilih dan salin teks di atas')}}}>{copied||'Salin Pesanan'}</button></>}
  </article></dialog>
