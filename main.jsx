@@ -146,7 +146,7 @@ function App(){
  </footer>
  <button className="down" aria-label="Jelajahi mochi" onClick={()=>document.querySelector('.journey').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}><Icon name="arrow"/></button>
  </main>
- <Scene fallback={photo('kacang')}/>
+ <Scene photo={photo('menu-kacang')}/>
  <section id="rasa" className="block">
  <div className="reveal"><div className="eyebrow">Varian rasa</div><h2>Pilih favoritmu<span>.</span></h2></div>
  <div className="grid">{products.map(([n,k,p,d,size],i)=><div key={k} className={'product reveal '+k} style={{'--delay':(i%3)*.09+'s'}}
