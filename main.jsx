@@ -185,7 +185,7 @@ function App(){
  <ProductCollection Icon={Icon} money={money} order={item=>order(inventory.indexOf(item))}/>
  </>}
  {active===1&&<section id="rasa" className="block">
- <div className="reveal"><div className="eyebrow">Produk</div><h2>Pilih favoritmu<span>.</span></h2></div>
+ <div className="reveal"><div className="eyebrow">Varian Rasa Mochi</div><h2>Pilih favoritmu<span>.</span></h2></div>
  <div className="grid">{products.map(([n,k,p,d,size],i)=><div key={k} className={'product reveal '+k} style={{'--delay':(i%3)*.09+'s'}}
  onPointerMove={e=>{if(e.pointerType!=='mouse')return
  const el=e.currentTarget,r=el.getBoundingClientRect()
