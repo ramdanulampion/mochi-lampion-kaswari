@@ -51,6 +51,8 @@ section.journey h2{font-size:clamp(36px,4.5vw,82px);margin:.36em auto .25em;lett
 #faq details[open] summary:after{transform:rotate(45deg)}
 #faq details p{animation:appear .4s;margin-bottom:0;font-size:.9em}
 .end{background:#351d17;color:#fff0dc;padding-block:52px 32px;padding-right:max(15vw,150px);flex-wrap:wrap;row-gap:24px}
+.end address{flex:1;max-width:30em;margin:0 clamp(24px,4vw,80px);font-style:normal;font-size:14px;line-height:1.6;text-wrap:balance}
+.end address strong{display:block;color:var(--gold);font-size:16px;margin-bottom:4px}
 .end small{color:inherit;flex-basis:100%;border-top:1px solid #fff0dc40;padding-top:20px;font-size:14px;line-height:1.7}
 .end small span{white-space:nowrap}
 .end button svg{transform:rotate(-90deg)}
@@ -68,6 +70,7 @@ section.journey h2{font-size:clamp(36px,4.5vw,82px);margin:.36em auto .25em;lett
  #faq details{text-align:left}
  .land{max-width:420px;margin:auto}
  .end{flex-direction:column;gap:24px;padding-bottom:90px}
+ .end address{flex:auto;margin:0;text-align:center}
  .end small{flex-basis:auto;width:100%;text-align:center}
  .grid{gap:26px;grid-template-columns:repeat(2,1fr)}
  #rasa h2{text-align:center}
