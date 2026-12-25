@@ -64,8 +64,11 @@ function Icon({name}){
  const paths={bag:'M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3',arrow:'M4 12h16m-7-7 7 7-7 7',close:'M5 5l14 14M5 19 19 5',menu:'M3 8h18M3 16h18',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7'}
  return <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]}/></svg>
 }
+const brandTop = 'Mochi Kaswari'
+const brandBottom = 'Lampion'
+const brandName = brandTop+' '+brandBottom
 function Brand(){return <span className="brand"><svg viewBox="0 0 44 50" width="39" fill="currentColor" aria-hidden="true">
-<rect x="14" y="2" width="16" height="4" rx="2"/><ellipse cx="22" cy="21" rx="21" ry="14.5"/><g stroke="#fff1de" fill="none" strokeWidth="1.4"><ellipse cx="22" cy="21" rx="13" ry="15"/><ellipse cx="22" cy="21" rx="5" ry="15"/></g><rect x="14" y="36" width="16" height="4" rx="2"/><path d="M19 41h6v7h-6z"/></svg>Mochi Lampion</span>}
+<rect x="14" y="2" width="16" height="4" rx="2"/><ellipse cx="22" cy="21" rx="21" ry="14.5"/><g stroke="#fff1de" fill="none" strokeWidth="1.4"><ellipse cx="22" cy="21" rx="13" ry="15"/><ellipse cx="22" cy="21" rx="5" ry="15"/></g><rect x="14" y="36" width="16" height="4" rx="2"/><path d="M19 41h6v7h-6z"/></svg>{brandName}</span>}
 import Landscape from './Landscape'
 function App(){
  const [index,select]=useState(0),[panel,open]=useState(''),[qty,setQty]=useState(1)
@@ -112,7 +115,7 @@ function App(){
  function stepper(q,fn,min=0){return <span className="step"><button aria-label="Kurangi" disabled={q<=min} onClick={()=>fn(-1)}>−</button>{q}<button aria-label="Tambah" onClick={()=>fn(1)}>+</button></span>}
  return <>
  <header className="glass">
- <button className="home-logo" aria-label="Mochi Kaswari Lampion — Beranda" onClick={()=>nav(menu[0])}>
+ <button className="home-logo" aria-label={brandName+' — Beranda'} onClick={()=>nav(menu[0])}>
   <svg viewBox="150 100 954 1060" aria-hidden="true">
    <filter id="red-ink" colorInterpolationFilters="sRGB">
     {/* Use the difference between red and green as opacity so white becomes transparent. */}
@@ -123,7 +126,7 @@ function App(){
    </filter>
    <image href={navbarLogo} width="1254" height="1254" filter="url(#red-ink)"/>
   </svg>
-  <span>Mochi Kaswari <small>Lampion</small></span>
+  <span>{brandTop} <small>{brandBottom}</small></span>
  </button>
  <nav>{links}</nav>
  <button className="cart" aria-label={'Keranjang, '+count+' kotak'} onClick={()=>open('Keranjang')}><Icon name="bag"/><span>Keranjang</span><b>{count}</b></button>
