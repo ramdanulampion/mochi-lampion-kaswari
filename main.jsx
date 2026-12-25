@@ -33,7 +33,7 @@ const choices=new Intl.ListFormat('id').format(products.map(([name])=>name))
 const money=n=>'Rp'+n.toLocaleString('id-ID')
 const pad=n=>String(n).padStart(2,'0')
 function FlavorArt({flavor,small=false,label='',loading}){
- const bowl=photo('menu-'+flavor)
+ const bowl=photo('menu-'+(flavor==='keranjang'?'kacang':flavor))
  if(small)return <img src={bowl} alt=""/>
  return <span className={'serving '+flavor}>
   <img className="box" src={photo('menu-'+flavor+'-box')} alt={label} loading={loading}/>
