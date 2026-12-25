@@ -167,7 +167,11 @@ function App(){
  </section>
  <section id="faq" className="block reveal"><div><div className="eyebrow">FAQ</div><h2>Sering ditanya<span>.</span></h2></div>
  <div>{[['Apa saja pilihan rasanya?','Ada '+products.length+' pilihan, yaitu '+choices+'.'],['Apa saja isi satu kotak Mixed Spesial Flavour?', 'Satu kotak berisi 18 butir mochi, masing-masing dengan rasa yang berbeda. Kamu bisa mencicipi hampir semua varian Mochi Kaswari Lampion dan menemukan rasa favoritmu!'],['Bisa pesan beberapa rasa?','Bisa. Tambahkan tiap rasa ke keranjang sesuai jumlah paket yang kamu inginkan.'],['Bagaimana cara memesan?','Pilih rasa dan jumlah paket, lalu buka keranjang. Salin ringkasan dan kirim sendiri ke penjual untuk konfirmasi harga dan pengiriman.']].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
- <div className="end row"><Brand/><button onClick={()=>nav(menu[0])}>Kembali ke atas <Icon name="arrow"/></button></div>
+ <div className="end row">
+  <Brand/>
+  <button onClick={()=>nav(menu[0])}>Kembali ke atas <Icon name="arrow"/></button>
+  <small>© 2026 PT Lampion Prima Gemilang. <span>All rights reserved.</span></small>
+ </div>
  <dialog ref={dialog} onCancel={()=>open('')} onClick={e=>{if(e.target===dialog.current)open('')}} aria-label={panel}>
  <article><div className="row"><h2>{panel}</h2><button aria-label="Tutup" onClick={()=>open('')}><Icon name="close"/></button></div>
  {panel==='Menu'&&<div className="list">{links}</div>}
