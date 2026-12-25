@@ -15,12 +15,14 @@ section:not(.intro) h2{font-size:clamp(41px,5.4vw,110px);letter-spacing:-.065em;
 .stage .eyebrow:after{content:'';width:38px;height:2px;background:currentColor}
 .orbit{position:relative;margin:2vw auto 0;width:min(100%,1800px);aspect-ratio:4.3;perspective:min(85vw,1530px);touch-action:pan-y}
 .orbit:before{content:'';position:absolute;inset:15% 4% 4%;border:1px solid #ffdb8d55;border-radius:50%}
-.orbit img{position:absolute;left:36%;width:28%;height:91%;bottom:0;object-fit:contain;filter:drop-shadow(0 18px 14px #48000073);transition:transform .85s cubic-bezier(.22,.75,.25,1),opacity .75s;transform:translate3d(calc(var(--side)*var(--x)),var(--y),var(--z)) rotateY(calc(var(--side)*-24deg));cursor:pointer}
+.orbit img{position:absolute;left:36%;width:28%;height:91%;bottom:0;object-fit:contain;filter:drop-shadow(0 18px 14px #48000073);transition:transform 1s cubic-bezier(.42,0,.24,1),opacity 1s ease-in-out,z-index 1s cubic-bezier(.42,0,.24,1);transform:translate3d(calc(var(--side)*var(--x)),var(--y),var(--z)) rotateY(calc(var(--side)*-24deg));cursor:pointer}
 .orbit [data-depth="0"]{--x:0%;--y:0%;--z:0px;cursor:default}
 .orbit [data-depth="1"]{--x:118%;--y:-19%;--z:max(-34vw,-612px);opacity:.84}
 .orbit [data-depth="2"]{--x:281%;--y:-47%;--z:max(-78vw,-1404px);opacity:.5}
 .orbit [data-depth="3"]{--x:470%;--y:-70%;--z:max(-110vw,-1980px);opacity:0;pointer-events:none}
-.stage .caption{animation:appear .55s ease-out}
+.stage .captions{display:grid}
+.stage .caption{grid-area:1/1;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .28s ease-in,transform .28s ease-in}
+.stage .caption[aria-hidden="false"]{opacity:1;transform:none;pointer-events:auto;transition:opacity .45s ease-out .28s,transform .45s ease-out .28s}
 section.journey h2{font-size:clamp(36px,4.5vw,82px);margin:.36em auto .25em;letter-spacing:-.05em}
 .stage p{margin:auto;color:#ffe0ac;max-width:min(90%,38em);min-height:3.3em;text-wrap:balance;font-size:clamp(15px,1.18vw,21px)}
 .orbit-controls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:18px;color:var(--gold);font-variant-numeric:tabular-nums;font-weight:800}

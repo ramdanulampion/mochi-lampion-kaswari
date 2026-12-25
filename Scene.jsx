@@ -6,7 +6,6 @@ export default function Scene({products,photo,Icon}){
  const [visible,setVisible]=useState(false)
  const root=useRef(null),touch=useRef(null)
  const count=products.length
- const [name,key,,description]=products[index]
  useEffect(()=>{
   const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting),{threshold:.25})
   observer.observe(root.current)
@@ -14,7 +13,7 @@ export default function Scene({products,photo,Icon}){
  },[])
  useEffect(()=>{
   if(!visible || !playing)return
-  const timer=setTimeout(()=>setIndex((index+1)%count),1000)
+  const timer=setTimeout(()=>setIndex((index+1)%count),1500)
   return ()=>clearTimeout(timer)
  },[index,count,visible,playing])
  function move(step){
@@ -45,11 +44,11 @@ export default function Scene({products,photo,Icon}){
       draggable="false" onClick={()=>move(offset)}/>
     })}
    </div>
-   <div aria-live={playing?'off':'polite'} aria-atomic="true">
-    <div className="caption" key={key}>
+   <div className="captions" aria-live={playing?'off':'polite'} aria-atomic="true">
+    {products.map(([name,key,,description],i)=><div className="caption" key={key} aria-hidden={i!==index}>
      <h2>{name}</h2>
      <p>{description}</p>
-    </div>
+    </div>)}
    </div>
    <div className="orbit-controls">
     <button aria-label="Produk sebelumnya" onClick={()=>move(-1)}><Icon name="left"/></button>
