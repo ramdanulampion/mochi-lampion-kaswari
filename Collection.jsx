@@ -7,15 +7,15 @@ const pages=[
  ['#f0e8d5','Bakpia',['Bakpia Pistachio Kunafa Premium',45000],['Bakpia Premium Kacang Hijau',40000],['Bakpia Premium Keju',40000],['Bakpia Premium Coklat',40000]],
  ['#efc89f','Banana Cakes',['Banana Cakes Coklat',60000],['Banana Cakes Keju',60000],['Banana Cakes Original',55000]],
  ['#f4ce9f','Bolen',['Bolen Lampion',70000],['Bolen Keju Coklat',73000]],
- ['#aa0718','Roti Mochi (1/2)',['Roti Mochi Original Kacang',16000],['Roti Mochi Pistachio Kunafa',25000],['Roti Mochi Lotus Biscoff',20000]],
- ['#aa0718','Roti Mochi (2/2)',['Roti Mochi Cream Cheese',25000],['Roti Mochi Durian',25000],['Roti Mochi Ovomaltine',25000]],
+ ['#aa0718','Roti Mochi',['Roti Mochi Original Kacang',16000],['Roti Mochi Pistachio Kunafa',25000],['Roti Mochi Lotus Biscoff',20000]],
+ ['#aa0718','Roti Mochi',['Roti Mochi Cream Cheese',25000],['Roti Mochi Durian',25000],['Roti Mochi Ovomaltine',25000]],
  ['#d03109','Kue Soes',['Soes Durian Lampion',60000],['Soes Durian Minion Lampion',50000]],
  ['#f4ce9f','Dubai Chewy Cookie',['Dubai Chewy Cookie “The OG”',39000],['Dubai Chewy Cookie Ube',39000],['Dubai Chewy Cookie Matcha',40000],['Dubai Chewy Susu Dancow',39000]],
- ['#fde1d6','Daifuku Mochi (1/2)',['Dubai Choco Daifuku',20000],['Cookies & Cream Daifuku',16000],['Lotus Biscoff Daifuku',18000]],
- ['#fde1d6','Daifuku Mochi (2/2)',['Strawberry Daifuku',18000],['Strawberry Ovomaltine Daifuku',18000],['Matcha Daifuku',18000]],
+ ['#fde1d6','Daifuku Mochi',['Dubai Choco Daifuku',20000],['Cookies & Cream Daifuku',16000],['Lotus Biscoff Daifuku',18000]],
+ ['#fde1d6','Daifuku Mochi',['Strawberry Daifuku',18000],['Strawberry Ovomaltine Daifuku',18000],['Matcha Daifuku',18000]],
  ['#f0e8d5','Bolu Ketan',['Bolu Ketan Hitam Original Lampion',60000],['Bolu Ketan Hitam Cheese Lampion',70000]]
 ].map(([background,title,...items],i)=>({
- background,title,src:posters['./branding/koleksi/'+(i+1)+'.jpeg'],
+ id:i+1,background,title,src:posters['./branding/koleksi/'+(i+1)+'.jpeg'],
  items:items.map(([name,price])=>[name,'koleksi-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),price])
 }))
 export const extras=pages.flatMap(page=>page.items)
@@ -47,6 +47,6 @@ function Catalog({page,order,Icon,money}){
 
 export default function ProductCollection({order,Icon,money}){
  return <section id="koleksi-produk" className="collection" aria-label="Koleksi Produk Lampion">
-  {pages.map(page=><Catalog key={page.title} page={page} order={order} Icon={Icon} money={money}/>)}
+  {pages.map(page=><Catalog key={page.id} page={page} order={order} Icon={Icon} money={money}/>)}
  </section>
 }
