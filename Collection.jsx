@@ -1,5 +1,7 @@
 import React,{useRef} from 'react'
 
+import {artwork} from './catalogArt'
+
 const posters=import.meta.glob('./branding/koleksi/*.jpeg',{eager:true,import:'default'})
 const pages=[
  ['#ede6d3','Aneka Oleh-Oleh',['Bika Ambon Lampion',60000],['Bola Susu',32500],['Roti Gulung Abon',85000],['Banana Crispy',80000]],
@@ -16,7 +18,10 @@ const pages=[
  ['#f0e8d5','Bolu Ketan',['Bolu Ketan Hitam Original Lampion',60000],['Bolu Ketan Hitam Cheese Lampion',70000]]
 ].map(([background,title,...items],i)=>({
  id:i+1,background,title,src:posters['./branding/koleksi/'+(i+1)+'.jpeg'],
- items:items.map(([name,price])=>[name,'koleksi-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),price])
+ items:items.map(([name,price],j)=>{
+  const [viewBox,path,description]=artwork[i][j]
+  return [name,'koleksi-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),price,description,null,{viewBox,path,page:i}]
+ })
 }))
 export const extras=pages.flatMap(page=>page.items)
 
@@ -49,4 +54,12 @@ export default function ProductCollection({order,Icon,money}){
  return <section id="koleksi-produk" className="collection" aria-label="Koleksi Produk Lampion">
   {pages.map(page=><Catalog key={page.id} page={page} order={order} Icon={Icon} money={money}/>)}
  </section>
+}
+
+export function CollectionArt({art}){
+ const id=React.useId()
+ return <svg className="collection-art" viewBox={art.viewBox} aria-hidden="true">
+  <defs><clipPath id={id}><path d={art.path}/></clipPath></defs>
+  <image href={pages[art.page].src} width="721" height="1024" clipPath={'url(#'+id+')'}/>
+ </svg>
 }
