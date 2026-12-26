@@ -200,11 +200,11 @@ dialog.zoom{width:min(96vw,68svh);border:none;border-radius:10px;cursor:zoom-out
 .product-pages a{display:flex;align-items:center;justify-content:center;padding:12px clamp(12px,2vw,32px);border-radius:40px;color:#841014;font-weight:750;text-decoration:none;text-align:center;font-size:clamp(12px,1.1vw,16px)}
 .product-pages a:hover{background:#ffe4bc}
 .product-pages a[aria-current]{color:#fff8ed;background:#960e13}
-.product-pages + #rasa{padding-top:calc(var(--nav-top) + var(--nav-height) + 114px)}
+.product-pages + #rasa,.product-pages + .collection .catalog-band:first-child{padding-top:calc(var(--nav-top) + var(--nav-height) + 114px)}
 @media(max-width:480px){
  .product-pages{width:92vw}
  .product-pages a{padding:10px 6px;flex:auto}
- .product-pages + #rasa{padding-top:calc(var(--nav-top) + var(--nav-height) + 104px)}
+ .product-pages + #rasa,.product-pages + .collection .catalog-band:first-child{padding-top:calc(var(--nav-top) + var(--nav-height) + 104px)}
 }
 .picture:has(.collection-art){position:relative;width:100%}
 .collection-art{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 10px #45000075)}

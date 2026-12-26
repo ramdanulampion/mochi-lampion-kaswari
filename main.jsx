@@ -1,7 +1,7 @@
 import React,{useState,useEffect,useRef,useLayoutEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import '@fontsource-variable/manrope'
-import ProductCollection,{extras,CollectionArt} from './Collection'
+import ProductCollection,{extras} from './Collection'
 import Scene from './Scene'
 import './journey.css'
 import Dust from './Dust'
@@ -147,7 +147,6 @@ function App(){
   return ()=>{observer.disconnect();window.removeEventListener('scroll',scroll)}
  },[active])
  const isCollection=active===collectionPage
- const listings=isCollection?extras:products
  const activeMenu=active===collectionPage?1:active
  const links=menu.map((label,i)=><a key={label} href={routes[i]} aria-current={activeMenu===i?'page':undefined}
   onClick={e=>{
@@ -192,17 +191,17 @@ function App(){
   <a href={routes[1]} aria-current={active===1?'page':undefined}>Varian Rasa Mochi</a>
   <a href={routes[collectionPage]} aria-current={active===collectionPage?'page':undefined}>Koleksi Produk Lampion</a>
  </div>}
- {active===0&&<ProductCollection Icon={Icon} money={money} order={item=>order(inventory.indexOf(item))}/>}
- {activeMenu===1&&<section key={active} id="rasa" className="block">
- <div className="reveal"><div className="eyebrow">{isCollection?'Koleksi Produk Lampion':'Varian Rasa Mochi'}</div><h2>Pilih favoritmu<span>.</span></h2></div>
- <div className="grid">{listings.map(([n,k,p,d,size,art],i)=><div key={k} className={'product reveal '+k} style={{'--delay':(i%3)*.09+'s'}}
+ {(active===0||isCollection)&&<ProductCollection Icon={Icon} money={money} order={item=>order(inventory.indexOf(item))}/>}
+ {active===1&&<section key={active} id="rasa" className="block">
+ <div className="reveal"><div className="eyebrow">Varian Rasa Mochi</div><h2>Pilih favoritmu<span>.</span></h2></div>
+ <div className="grid">{products.map(([n,k,p,d,size],i)=><div key={k} className={'product reveal '+k} style={{'--delay':(i%3)*.09+'s'}}
  onPointerMove={e=>{if(e.pointerType!=='mouse')return
  const el=e.currentTarget,r=el.getBoundingClientRect()
  el.style.setProperty('--tilt',((e.clientX-r.left)/r.width-.5)*12+'deg')
  }}>
- <button className="picture" aria-label={'Pesan '+n} onClick={()=>order(isCollection?products.length+i:i)}>{art?<CollectionArt art={art}/>:<FlavorArt flavor={k} loading="lazy"/>}</button>
+ <button className="picture" aria-label={'Pesan '+n} onClick={()=>order(i)}><FlavorArt flavor={k} loading="lazy"/></button>
  <h3>{n}</h3><p>{d}</p>
- <div className="row"><b>{money(p)} {size&&<small>/ {size} butir</small>}</b><button aria-label={'Pilih '+n} onClick={()=>order(isCollection?products.length+i:i)}><Icon name="bag"/> Pesan</button></div>
+ <div className="row"><b>{money(p)} {size&&<small>/ {size} butir</small>}</b><button aria-label={'Pilih '+n} onClick={()=>order(i)}><Icon name="bag"/> Pesan</button></div>
  </div>)}</div>
  </section>}
  {active===2&&<section id="cerita">
