@@ -25,34 +25,54 @@ const pages=[
 }))
 export const extras=pages.flatMap(page=>page.items)
 
+const groups=[]
+for(const page of pages){
+ const previous=groups.at(-1)
+ if(previous?.title===page.title)previous.items.push(...page.items)
+ else groups.push({...page,items:[...page.items]})
+}
+
 function Catalog({page,order,Icon,money}){
  const zoom=useRef(null)
- const {title,src,items,background}=page
+ const {title,items,background}=page
  const dark=background==='#aa0718'||background==='#d03109'
- return <div className={dark?'catalog-band dark':'catalog-band'} style={{backgroundColor:background}}>
+ function enlarge(art){
+  const image=zoom.current.querySelector('img')
+  image.src=pages[art.page].src
+  image.alt=title
+  zoom.current.showModal()
+ }
+ return <section className={dark?'catalog-band dark':'catalog-band'} style={{backgroundColor:background}}>
   <div className="catalog">
    <div className="eyebrow">Koleksi Produk Lampion</div>
    <h2>{title}</h2>
-   <button className="poster" aria-label={'Perbesar katalog '+title} onClick={()=>zoom.current.showModal()}>
-    <img src={src} alt={title} loading="lazy"/>
-   </button>
-   <div className="catalog-items">
-    {items.map(item=><div className="row" key={item[1]}>
-     <div><strong>{item[0]}</strong><small>{money(item[2])}</small></div>
-     <button className="primary" aria-label={'Pesan '+item[0]} onClick={()=>order(item)}><Icon name="bag"/>Pesan</button>
-    </div>)}
+   <div className="catalog-items" data-count={items.length}>
+    {items.map(item=>{
+     const [name,key,price,description,,art]=item
+     return <div className="catalog-card" key={key}>
+      <button className="catalog-photo" aria-label={'Perbesar katalog '+name} onClick={()=>enlarge(art)}>
+       <CollectionArt art={art}/>
+      </button>
+      <h3>{name}</h3>
+      <p>{description}</p>
+      <div className="row">
+       <strong>{money(price)}</strong>
+       <button className="primary" aria-label={'Pesan '+name} onClick={()=>order(item)}><Icon name="bag"/>Pesan</button>
+      </div>
+     </div>
+    })}
    </div>
   </div>
   <dialog ref={zoom} aria-label={title} className="zoom" onClick={()=>zoom.current.close()}>
    <button aria-label="Tutup katalog"><Icon name="close"/></button>
-   <img src={src} alt={title} loading="lazy"/>
+   <img alt={title}/>
   </dialog>
- </div>
+ </section>
 }
 
 export default function ProductCollection({order,Icon,money}){
  return <section id="koleksi-produk" className="collection" aria-label="Koleksi Produk Lampion">
-  {pages.map(page=><Catalog key={page.id} page={page} order={order} Icon={Icon} money={money}/>)}
+  {groups.map(page=><Catalog key={page.id} page={page} order={order} Icon={Icon} money={money}/>)}
  </section>
 }
 

@@ -155,36 +155,41 @@ main .glass:hover,.flavors [aria-pressed=true]{background:#fff0cf;color:#800809;
  .product .row button{padding:9px 11px}
 }
 
-.catalog-band{padding:calc(var(--nav-height) + 32px) 7vw 54px;color:#541716;min-height:100svh;display:grid;align-items:center}
+.catalog-band{padding:calc(var(--nav-height) + 36px) 6vw clamp(64px,6vw,110px);color:#541716}
+.catalog-band:first-child{padding-top:calc(var(--nav-height) + 50px)}
 .catalog-band.dark{color:#fff9ed}
-.catalog-band.dark .eyebrow,.catalog-band.dark small{color:#ffebbd}
+.catalog-band.dark .eyebrow{color:#ffebbd}
 .catalog-band.dark .primary{background:#fff1cf;color:#730b10}
 .catalog-band.dark .primary:hover{background:white;color:#730b10}
-.catalog{display:grid;grid-template-columns:44% 1fr;grid-template-rows:auto auto auto;column-gap:7%;width:min(100%,1240px);margin:auto}
-.catalog .eyebrow{align-self:end}
-.catalog h2{align-self:center}
-section.collection h2{margin:.22em 0 .34em;font-size:clamp(42px,4.5vw,82px);text-wrap:balance}
-.poster{grid-area:1/1/4/2;align-self:center;cursor:zoom-in}
-.poster img{width:min(100%,50svh);border-radius:16px;box-shadow:0 18px 40px #47090930;aspect-ratio:721/1024}
-.catalog-items .row{gap:12px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,currentColor 23%,transparent)}
-.catalog-items strong{font-size:clamp(16px,1.24vw,21px)}
-.catalog-items small{margin-top:3px;font-size:15px}
-.catalog-items .primary{padding:10px 15px;gap:6px;font-size:14px;box-shadow:none}
-.catalog-items .primary:hover{color:white}
+.catalog{max-width:1540px;margin:auto}
+.collection .catalog-band h2{margin:.24em 0 .68em;font-size:clamp(40px,4.6vw,80px);text-wrap:balance}
+.catalog-items{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:48px clamp(20px,2.5vw,48px)}
+.catalog:has([data-count="2"]){max-width:1120px}
+.catalog-items[data-count="2"]{--cols:2}
+.catalog-items[data-count="4"]{--cols:4}
+.catalog-card{display:flex;flex-direction:column}
+.catalog-photo{position:relative;aspect-ratio:1.4;width:100%;border-radius:24px;background:radial-gradient(ellipse,#fff7e564,#fff7e51a);cursor:zoom-in}
+.catalog-photo .collection-art{inset:6%;width:88%;height:88%;filter:drop-shadow(0 11px 8px #47160838)}
+.catalog-card h3{font-size:clamp(21px,1.85vw,36px);line-height:1.14;letter-spacing:-.04em;margin:1em 0 0;text-wrap:balance}
+.catalog-card p{margin:.65em 0 1.35em;color:inherit;font-size:clamp(14px,1.04vw,18px)}
+.catalog-card .row{gap:8px;margin-top:auto;padding-top:16px;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.catalog-card strong{font-size:clamp(16px,1.25vw,22px)}
+.catalog-card .primary{padding:10px 15px;gap:6px;font-size:14px;box-shadow:none}
+.catalog-card .primary:hover{color:white}
+@media(max-width:1100px){
+ .catalog-items,.catalog-items[data-count="4"]{--cols:2}
+}
+@media(max-width:820px){
+ .catalog .eyebrow{justify-content:center}
+ .catalog h2{text-align:center}
+}
+@media(max-width:600px){
+ .catalog .catalog-items{grid-template-columns:1fr;row-gap:40px}
+ .catalog-card h3{font-size:26px}
+}
 dialog.zoom{width:min(96vw,68svh);border:none;border-radius:10px;cursor:zoom-out}
 .zoom img{width:100%;display:block}
 .zoom button{position:absolute;right:8px;top:8px;color:white;background:#650a10;border-radius:50%;width:40px;height:40px}
-@media(max-width:820px){
- .catalog-band{padding:calc(var(--nav-height) + 32px) 5vw 40px}
- .catalog{display:flex;flex-direction:column;max-width:490px}
- .catalog .eyebrow{align-self:center}
- section.collection h2{text-align:center;font-size:clamp(31px,8.5vw,44px)}
- .poster{width:min(90%,38svh);margin-bottom:14px}
- .poster img{width:100%}
- .catalog-items .primary{padding:10px 12px}
- .catalog-items .row{padding:10px 0}
-}
-
 .product-pages{position:absolute;top:calc(var(--nav-top) + var(--nav-height) + 22px);left:50%;transform:translateX(-50%);display:flex;align-items:stretch;background:#fff8ed;border:1px solid #78110d24;padding:4px;border-radius:50px;box-shadow:0 5px 16px #50040318;width:max-content;max-width:94vw;z-index:1}
 .product-pages a{display:flex;align-items:center;justify-content:center;padding:12px clamp(12px,2vw,32px);border-radius:40px;color:#841014;font-weight:750;text-decoration:none;text-align:center;font-size:clamp(12px,1.1vw,16px)}
 .product-pages a:hover{background:#ffe4bc}
