@@ -51,7 +51,7 @@ function TreeBackdrop(){
  </svg>
 }
 
-function Catalog({page,order,Icon,money}){
+function Catalog({page,order,Icon,money,showPrices}){
  const zoom=useRef(null)
  const {title,items,background}=page
  const dark=background==='#aa0718'||background==='#d03109'
@@ -76,7 +76,7 @@ function Catalog({page,order,Icon,money}){
       <h3>{name}</h3>
       <p>{description}</p>
       <div className="row">
-       <strong>{money(price)}</strong>
+       {showPrices&&<strong>{money(price)}</strong>}
        <button className="primary" aria-label={'Pesan '+name} onClick={()=>order(item)}><Icon name="bag"/>Pesan</button>
       </div>
      </div>
@@ -90,9 +90,9 @@ function Catalog({page,order,Icon,money}){
  </section>
 }
 
-export default function ProductCollection({order,Icon,money}){
+export default function ProductCollection({order,Icon,money,showPrices}){
  return <section id="koleksi-produk" className="collection" aria-label="Koleksi Produk Lampion">
-  {groups.map(page=><Catalog key={page.id} page={page} order={order} Icon={Icon} money={money}/>)}
+  {groups.map(page=><Catalog showPrices={showPrices} key={page.id} page={page} order={order} Icon={Icon} money={money}/>)}
  </section>
 }
 

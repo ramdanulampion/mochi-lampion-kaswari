@@ -173,7 +173,7 @@ function App(){
  <div className="eyebrow">Oleh-Oleh Khas Sukabumi Sejak Tahun 1983</div>
  <h1>{brandTop} <br/>{brandBottom}</h1>
  <p aria-live="polite"><strong>{name}</strong> · {pieces} butir<br/>{desc}</p>
- <button className="primary" onClick={()=>order(index)}>Pesan · {money(price)} <Icon name="arrow"/></button>
+ <button className="primary" onClick={()=>order(index)}>Pesan <Icon name="arrow"/></button>
  </section>
  <footer>
  <div className="flavors" ref={flavors}>{products.map(([n,k],i)=><button key={k} className="glass" aria-pressed={index===i} onClick={()=>select(i)}><FlavorArt flavor={k} small/>{n}</button>)}</div>
@@ -191,7 +191,7 @@ function App(){
   <a href={routes[1]} aria-current={active===1?'page':undefined}>Varian Rasa Mochi</a>
   <a href={routes[collectionPage]} aria-current={active===collectionPage?'page':undefined}>Koleksi Produk Lampion</a>
  </div>}
- {(active===0||isCollection)&&<ProductCollection Icon={Icon} money={money} order={item=>order(inventory.indexOf(item))}/>}
+ {(active===0||isCollection)&&<ProductCollection showPrices={isCollection} Icon={Icon} money={money} order={item=>order(inventory.indexOf(item))}/>}
  {active===1&&<section key={active} id="rasa" className="block">
  <div className="reveal"><div className="eyebrow">Varian Rasa Mochi</div><h2>Pilih favoritmu<span>.</span></h2></div>
  <div className="grid">{products.map(([n,k,p,d,size],i)=><div key={k} className={'product reveal '+k} style={{'--delay':(i%3)*.09+'s'}}

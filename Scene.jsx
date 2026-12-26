@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from 'react'
 
 export default function Scene({products,photo,Icon}){
  const [index,setIndex]=useState(0)
- const [playing,setPlaying]=useState(()=>!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ const [playing]=useState(()=>!matchMedia('(prefers-reduced-motion: reduce)').matches)
  const [visible,setVisible]=useState(false)
  const root=useRef(null),touch=useRef(null)
  const count=products.length
@@ -54,11 +54,6 @@ export default function Scene({products,photo,Icon}){
     <button aria-label="Produk sebelumnya" onClick={()=>move(-1)}><Icon name="left"/></button>
     <span>{String(index+1).padStart(2,'0')} / {count}</span>
     <button aria-label="Produk berikutnya" onClick={()=>move(1)}><Icon name="right"/></button>
-    <button aria-label={playing?'Jeda putaran':'Mulai putaran'} onClick={()=>setPlaying(!playing)}>
-     <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-      <path d={playing?'M3 2h3v12H3zm7 0h3v12h-3z':'M3 1l11 7-11 7z'}/>
-     </svg>
-    </button>
    </div>
    <button className="next-collection" onClick={()=>document.getElementById('koleksi-produk').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>
     Koleksi Produk Lampion <Icon name="arrow"/>
