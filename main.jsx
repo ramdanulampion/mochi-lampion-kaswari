@@ -1,3 +1,4 @@
+import {FavoritesProvider,Favorite,BestSeller} from './Favorites'
 import React,{useState,useEffect,useRef,useLayoutEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import '@fontsource-variable/manrope'
@@ -173,7 +174,7 @@ function App(){
  <div className="eyebrow">Oleh-Oleh Khas Sukabumi Sejak Tahun 1983</div>
  <h1>{brandTop} <br/>{brandBottom}</h1>
  <p aria-live="polite"><strong>{name}</strong> · {pieces} butir<br/>{desc}</p>
- <button className="primary" onClick={()=>order(index)}>Pesan <Icon name="arrow"/></button>
+ <BestSeller id={key}/><Favorite id={key} name={name}/>
  </section>
  <footer>
  <div className="flavors" ref={flavors}>{products.map(([n,k],i)=><button key={k} className="glass" aria-pressed={index===i} onClick={()=>select(i)}><FlavorArt flavor={k} small/>{n}</button>)}</div>
@@ -200,7 +201,7 @@ function App(){
  el.style.setProperty('--tilt',((e.clientX-r.left)/r.width-.5)*12+'deg')
  }}>
  <button className="picture" aria-label={'Pesan '+n} onClick={()=>order(i)}><FlavorArt flavor={k} loading="lazy"/></button>
- <h3>{n}</h3><p>{d}</p>
+ <h3>{n}</h3><BestSeller id={k}/><p>{d}</p>
  <div className="row"><b>{money(p)} {size&&<small>/ {size} butir</small>}</b><button aria-label={'Pilih '+n} onClick={()=>order(i)}><Icon name="bag"/> Pesan</button></div>
  </div>)}</div>
  </section>}
@@ -234,7 +235,7 @@ function App(){
  </article></dialog>
  </>
 }
-createRoot(document.getElementById('root')).render(<App/>)
+createRoot(document.getElementById('root')).render(<FavoritesProvider><App/></FavoritesProvider>)
 
 
 

@@ -1,3 +1,4 @@
+import {Favorite,BestSeller} from './Favorites'
 import React,{useEffect,useRef,useState} from 'react'
 
 export default function Scene({products,photo,Icon}){
@@ -50,6 +51,7 @@ export default function Scene({products,photo,Icon}){
      <p>{description}</p>
     </div>)}
    </div>
+   <div className="orbit-favorite"><BestSeller id={products[index][1]}/><Favorite id={products[index][1]} name={products[index][0]}/></div>
    <div className="orbit-controls">
     <button aria-label="Produk sebelumnya" onClick={()=>move(-1)}><Icon name="left"/></button>
     <span>{String(index+1).padStart(2,'0')} / {count}</span>

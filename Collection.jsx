@@ -1,3 +1,4 @@
+import {Favorite,BestSeller} from './Favorites'
 import React,{useRef} from 'react'
 
 import {artwork} from './catalogArt'
@@ -73,11 +74,11 @@ function Catalog({page,order,Icon,money,showPrices}){
       <button className="catalog-photo" aria-label={'Perbesar katalog '+name} onClick={()=>enlarge(art)}>
        <CollectionArt art={art}/>
       </button>
-      <h3>{name}</h3>
+      <h3>{name}</h3><BestSeller id={key}/>
       <p>{description}</p>
       <div className="row">
        {showPrices&&<strong>{money(price)}</strong>}
-       <button className="primary" aria-label={'Pesan '+name} onClick={()=>order(item)}><Icon name="bag"/>Pesan</button>
+       {showPrices?<button className="primary" aria-label={'Pesan '+name} onClick={()=>order(item)}><Icon name="bag"/>Pesan</button>:<Favorite id={key} name={name}/> }
       </div>
      </div>
     })}
