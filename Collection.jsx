@@ -1,6 +1,7 @@
 import React,{useRef} from 'react'
 
 import {artwork} from './catalogArt'
+import tree from './branding/menu-background.webp'
 
 const posters=import.meta.glob('./branding/koleksi/*.jpeg',{eager:true,import:'default'})
 const pages=[
@@ -32,6 +33,24 @@ for(const page of pages){
  else groups.push({...page,items:[...page.items]})
 }
 
+function TreeBackdrop(){
+ const id=React.useId()
+ return <svg className="catalog-tree" aria-hidden="true" viewBox="0 0 370 526" preserveAspectRatio="none">
+  <defs>
+   {/* The tree has more blue than the red background and orange glow. */}
+   <filter id={id} colorInterpolationFilters="sRGB">
+    <feColorMatrix result="silhouette" values="0 0 0 0 0
+                           0 0 0 0 0
+                           0 0 0 0 0
+                           0 0 15 0 -1"/>
+    <feFlood floodColor="currentColor"/>
+    <feComposite in2="silhouette" operator="in"/>
+   </filter>
+  </defs>
+  <image href={tree} width="370" height="526" preserveAspectRatio="none" filter={'url(#'+id+')'}/>
+ </svg>
+}
+
 function Catalog({page,order,Icon,money}){
  const zoom=useRef(null)
  const {title,items,background}=page
@@ -43,6 +62,7 @@ function Catalog({page,order,Icon,money}){
   zoom.current.showModal()
  }
  return <section className={dark?'catalog-band dark':'catalog-band'} style={{backgroundColor:background}}>
+  <TreeBackdrop/>
   <div className="catalog">
    <div className="eyebrow">Koleksi Produk Lampion</div>
    <h2>{title}</h2>
